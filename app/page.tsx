@@ -5,6 +5,7 @@ import Hero from "@/components/Hero";
 import Treatments from "@/components/Treatments";
 import Doctors from "@/components/Doctors";
 import PatientExperience from "@/components/PatientExperience";
+import FAQSection from "@/components/FAQSection";
 import AppointmentSection from "@/components/AppointmentSection";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -19,7 +20,7 @@ export default async function Home() {
   ]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F4EE] text-[#1E293B] relative selection:bg-[#E8F4F7] selection:text-[#164E63]">
+    <div className="min-h-screen flex flex-col bg-background text-foreground relative selection:bg-secondary selection:text-primary">
       {/* Navigation */}
       <Navbar />
 
@@ -40,15 +41,18 @@ export default async function Home() {
         {/* 4. Why Choose Us (4 clear clinical standards) */}
         <PatientExperience />
 
-        {/* 5. Appointment & Contact (Unified with Timings & Location) */}
-        <AppointmentSection />
+        {/* 5. Frequently Asked Questions */}
+        <FAQSection />
+
+        {/* 6. Appointment & Contact (Unified with Timings & Location) */}
+        <AppointmentSection treatments={treatments} />
       </main>
 
-      {/* 6. Polished Footer */}
+      {/* 7. Footer */}
       <Footer />
 
-      {/* Floating WhatsApp Breathing Button with Pre-Chat Form */}
-      <WhatsAppButton />
+      {/* Floating WhatsApp Button with Pre-Chat Form */}
+      <WhatsAppButton treatments={treatments} />
     </div>
   );
 }

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Enquiry, Treatment, DoctorProfile } from "@/lib/types";
+import { Enquiry, EnquiryStatus, Treatment, DoctorProfile } from "@/lib/types";
 
 interface AdminDashboardProps {
   userEmail: string;
@@ -88,11 +88,17 @@ export default function AdminDashboard({ userEmail, userRole }: AdminDashboardPr
   }, [search, statusFilter, sourceFilter, sortOrder, page]);
 
   useEffect(() => {
-    fetchEnquiries();
+    let active = true;
+    Promise.resolve().then(() => {
+      if (active) void fetchEnquiries();
+    });
+    return () => {
+      active = false;
+    };
   }, [fetchEnquiries]);
 
   // Update enquiry status
-  const handleUpdateStatus = async (id: string, newStatus: string) => {
+  const handleUpdateStatus = async (id: string, newStatus: EnquiryStatus) => {
     setIsUpdatingStatus(true);
     try {
       const res = await fetch("/api/admin/enquiries", {
@@ -105,7 +111,7 @@ export default function AdminDashboard({ userEmail, userRole }: AdminDashboardPr
 
       showToast(`Status updated to ${newStatus}`);
       if (selectedEnquiry && selectedEnquiry.id === id) {
-        setSelectedEnquiry({ ...selectedEnquiry, status: newStatus as any });
+        setSelectedEnquiry({ ...selectedEnquiry, status: newStatus });
       }
       fetchEnquiries();
     } catch (err: unknown) {
@@ -196,9 +202,14 @@ export default function AdminDashboard({ userEmail, userRole }: AdminDashboardPr
   }, []);
 
   useEffect(() => {
-    if (activeTab === "doctor") {
-      fetchDoctorProfile();
-    }
+    if (activeTab !== "doctor") return;
+    let active = true;
+    Promise.resolve().then(() => {
+      if (active) void fetchDoctorProfile();
+    });
+    return () => {
+      active = false;
+    };
   }, [activeTab, fetchDoctorProfile]);
 
   // Handle local image file selection
@@ -302,9 +313,14 @@ export default function AdminDashboard({ userEmail, userRole }: AdminDashboardPr
   }, []);
 
   useEffect(() => {
-    if (activeTab === "treatments") {
-      fetchTreatments();
-    }
+    if (activeTab !== "treatments") return;
+    let active = true;
+    Promise.resolve().then(() => {
+      if (active) void fetchTreatments();
+    });
+    return () => {
+      active = false;
+    };
   }, [activeTab, fetchTreatments]);
 
   // Save treatment

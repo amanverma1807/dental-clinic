@@ -1,17 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import Providers from "@/components/Providers";
 import "./globals.css";
 
-const dmSerif = DM_Serif_Display({
-  weight: ["400"],
+const plusJakartaDisplay = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-serif",
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const interBody = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -19,10 +20,10 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Sai Dental Clinic & Implant Centre | Modern, Painless Dentistry (Demo)",
   description:
-    "Experience calm, compassionate, and pain-free dentistry in India. Advanced single-sitting root canals, invisible aligners, Swiss dental implants, and smile makeovers with European Class-B sterilization.",
+    "Experience calm, compassionate, and pain-free dentistry in Indiranagar, Bengaluru. Single-sitting root canals, invisible aligners, Swiss dental implants, and preventive care under Class-B sterilization.",
   keywords: [
     "dental clinic",
-    "dentist in India",
+    "dentist in Bengaluru",
     "Sai Dental Clinic",
     "painless root canal",
     "dental implants",
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#164e63",
+  themeColor: "#131722",
   width: "device-width",
   initialScale: 1,
 };
@@ -46,12 +47,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSerif.variable} ${plusJakarta.variable} h-full antialiased`}
+      className={`${plusJakartaDisplay.variable} ${interBody.variable} h-full antialiased`}
     >
-      <body
-        className="min-h-full flex flex-col font-sans bg-[#F7F4EE] text-[#1E293B] selection:bg-[#E8F4F7] selection:text-[#164E63]"
-      >
-        {children}
+      <body className="min-h-full flex flex-col font-sans bg-background text-foreground selection:bg-secondary selection:text-primary">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
