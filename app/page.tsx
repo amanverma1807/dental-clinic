@@ -3,7 +3,6 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import MarqueeStrip from "@/components/MarqueeStrip";
 import Doctors from "@/components/Doctors";
-import PhilosophyBanner from "@/components/PhilosophyBanner";
 import Treatments from "@/components/Treatments";
 import ClinicGallery from "@/components/ClinicGallery";
 import PatientExperience from "@/components/PatientExperience";
@@ -12,6 +11,7 @@ import Testimonials from "@/components/Testimonials";
 import AppointmentSection from "@/components/AppointmentSection";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import MobileStickyBar from "@/components/MobileStickyBar";
 import { getDoctorProfile, getTreatments } from "@/lib/data";
 
 export const instant = false;
@@ -22,8 +22,30 @@ export default async function Home() {
     getTreatments(),
   ]);
 
+  const clinicJsonLd = {
+    "@context": "https://schema.org",
+    "@type": ["Dentist", "LocalBusiness"],
+    name: "Sai Dental Clinic & Implant Centre",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "https://saidentalclinic.example.com",
+    telephone: "+919800000000",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Ground Floor, 12th Main Road, Indiranagar",
+      addressLocality: "Bengaluru",
+      addressRegion: "KA",
+      postalCode: "560038",
+      addressCountry: "IN",
+    },
+    openingHours: ["Mo-Sa 09:30-20:30", "Su 10:00-13:30"],
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground relative selection:bg-primary selection:text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicJsonLd) }}
+      />
+
       <Navbar />
 
       <main className="flex-1 flex flex-col">
@@ -36,10 +58,7 @@ export default async function Home() {
         {/* 3. About Clinic, Specialist & Teal Statement Card */}
         <Doctors doctor={doctor} />
 
-        {/* 4. Clinical Philosophy Banner */}
-        <PhilosophyBanner />
-
-        {/* 5. Dynamic Treatments Grid (links to /treatments/[slug]) */}
+        {/* 4. Dynamic Treatments Grid (links to /treatments/[slug]) */}
         <Treatments treatments={treatments} />
 
         {/* 6. Clinic Environment & Diagnostics Carousel */}
@@ -72,6 +91,8 @@ export default async function Home() {
       </main>
 
       <Footer />
+
+      <MobileStickyBar />
 
       <WhatsAppButton treatments={treatments} />
     </div>

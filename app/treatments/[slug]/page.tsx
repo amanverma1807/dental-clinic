@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Clock, ShieldCheck } from "lucide-
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { PageFade } from "@/components/ui/page-fade";
 import {
   Accordion,
   AccordionContent,
@@ -99,7 +100,8 @@ export default async function TreatmentDetailPage({ params }: TreatmentPageProps
 
       <Navbar />
 
-      <main className="flex-1 flex flex-col">
+      <PageFade className="flex-1 flex flex-col">
+        <main className="flex-1 flex flex-col">
         {/* Treatment Hero & Breadcrumb */}
         <section className="bg-[#F7F9FB] border-b border-border py-12 sm:py-16 lg:py-20">
           <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -159,14 +161,14 @@ export default async function TreatmentDetailPage({ params }: TreatmentPageProps
                 <div className="pt-2 flex flex-wrap items-center gap-4">
                   <Link
                     href={bookHref}
-                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 py-3.5 rounded-full bg-primary hover:bg-primary-hover text-white text-sm sm:text-base font-medium transition-colors"
+                    className="btn-pill inline-flex items-center justify-center gap-2 min-h-[48px] px-8 py-3.5 rounded-full bg-primary hover:bg-primary-hover text-white text-sm sm:text-base font-medium"
                   >
                     <span>Book {treatment.title}</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    <ArrowRight className="w-4 h-4 btn-arrow" aria-hidden="true" />
                   </Link>
                   <a
                     href="tel:+919800000000"
-                    className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-full border border-border bg-surface text-[#212122] text-sm font-semibold hover:border-primary hover:text-primary transition-colors"
+                    className="btn-pill inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-full border border-border bg-surface text-[#212122] text-sm font-semibold hover:border-primary hover:text-primary"
                   >
                     Call +91 98000 00000
                   </a>
@@ -308,14 +310,15 @@ export default async function TreatmentDetailPage({ params }: TreatmentPageProps
             </div>
             <Link
               href={bookHref}
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-9 py-3.5 rounded-full bg-primary hover:bg-primary-hover text-white text-sm sm:text-base font-medium transition-colors shrink-0"
+              className="btn-pill inline-flex items-center justify-center gap-2 min-h-[48px] px-9 py-3.5 rounded-full bg-primary hover:bg-primary-hover text-white text-sm sm:text-base font-medium shrink-0"
             >
               <span>Book Consultation</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 btn-arrow" aria-hidden="true" />
             </Link>
           </div>
         </section>
       </main>
+      </PageFade>
 
       <Footer />
       <WhatsAppButton treatments={allTreatments} />

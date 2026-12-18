@@ -15,8 +15,8 @@ export function BlurFade({
   children,
   className,
   delay = 0,
-  duration = 0.36,
-  yOffset = 10,
+  duration = 0.32,
+  yOffset = 12,
 }: BlurFadeProps) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -26,9 +26,9 @@ export function BlurFade({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset, filter: "blur(4px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.2 }}
+      initial={{ opacity: 0, y: yOffset }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ duration, delay, ease: "easeOut" }}
       className={className}
     >

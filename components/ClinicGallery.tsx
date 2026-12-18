@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Keyboard, Navigation, Pagination } from "swiper/modules";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { BlurFade } from "@/components/ui/blur-fade";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -50,7 +51,7 @@ export default function ClinicGallery() {
       <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Row + Accessible Prev/Next Controls */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div className="max-w-2xl">
+          <BlurFade yOffset={12} className="max-w-2xl">
             <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-primary font-medium mb-3">
               Inside The Clinic
             </p>
@@ -61,20 +62,20 @@ export default function ClinicGallery() {
             >
               Designed for calm visits and clear diagnostics.
             </h2>
-          </div>
+          </BlurFade>
 
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
               aria-label="Previous clinic photo"
-              className="gallery-prev inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#171723] hover:bg-primary text-white transition-colors cursor-pointer"
+              className="gallery-prev btn-pill inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#171723] hover:bg-primary text-white cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
             <button
               type="button"
               aria-label="Next clinic photo"
-              className="gallery-next inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#171723] hover:bg-primary text-white transition-colors cursor-pointer"
+              className="gallery-next btn-pill inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#171723] hover:bg-primary text-white cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -104,7 +105,7 @@ export default function ClinicGallery() {
         >
           {GALLERY_SLIDES.map((slide) => (
             <SwiperSlide key={slide.label} className="h-auto">
-              <article className="h-full rounded-[14px] bg-surface border border-border overflow-hidden shadow-card flex flex-col">
+              <article className="hover-zoom-group h-full rounded-[14px] bg-surface border border-border overflow-hidden shadow-card flex flex-col">
                 <div
                   className={`relative aspect-[4/3] w-full overflow-hidden ${
                     slide.darkBg ? "bg-[#171723]" : "bg-muted"
@@ -115,7 +116,7 @@ export default function ClinicGallery() {
                     alt={slide.alt}
                     fill
                     sizes="(max-width: 640px) 86vw, (max-width: 1024px) 46vw, 380px"
-                    className={slide.imgClass}
+                    className={`${slide.imgClass} hover-zoom-img`}
                   />
                 </div>
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">

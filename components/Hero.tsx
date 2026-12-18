@@ -3,7 +3,8 @@
 import React, { useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
+import { BlurFade } from "@/components/ui/blur-fade";
 import { CLINIC_DOCTOR_CONFIG } from "./doctorAsset";
 import { DoctorProfile } from "@/lib/types";
 
@@ -58,46 +59,62 @@ export default function Hero({ doctor }: { doctor?: DoctorProfile }) {
         />
 
         <div className="relative z-10 w-full max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.32, ease: "easeOut" }}
-            className="max-w-5xl mx-auto"
-          >
-            <p className="font-sans text-xs sm:text-sm uppercase tracking-[0.22em] text-white/90 mb-4 drop-shadow-[0_1px_8px_rgba(23,23,35,0.45)]">
-              Dental Care &bull; Indiranagar
-            </p>
-
-            <h1
-              className="font-display text-white font-medium tracking-[-0.035em] leading-[1.03] mb-5 drop-shadow-[0_2px_16px_rgba(23,23,35,0.45)]"
-              style={{ fontSize: "clamp(2.5rem, 6.8vw, 6.25rem)" }}
+          <div className="max-w-4xl mx-auto">
+            <motion.p
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.32, delay: 0, ease: "easeOut" }}
+              className="font-sans text-xs sm:text-sm uppercase tracking-[0.22em] text-white/90 mb-4 drop-shadow-[0_1px_8px_rgba(23,23,35,0.45)]"
             >
-              Smile Bright.
-              <br />
-              Calm Oral Health.
-            </h1>
+              Dental Care &bull; Indiranagar
+            </motion.p>
 
-            <p className="text-white/95 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-8 drop-shadow-[0_1px_10px_rgba(23,23,35,0.45)]">
+            <motion.h1
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.32, delay: 0.08, ease: "easeOut" }}
+              className="font-display text-white font-medium tracking-[-0.035em] leading-[1.06] mb-5 drop-shadow-[0_2px_16px_rgba(23,23,35,0.45)]"
+              style={{ fontSize: "clamp(2.15rem, 5.2vw, 4.75rem)" }}
+            >
+              Painless Root Canals, Aligners &amp; Implants in Indiranagar
+            </motion.h1>
+
+            <motion.p
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.32, delay: 0.16, ease: "easeOut" }}
+              className="text-white/95 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-8 drop-shadow-[0_1px_10px_rgba(23,23,35,0.45)]"
+            >
               Single-sitting root canals, invisible clear aligners, and Swiss dental implants in Bengaluru.
-            </p>
+            </motion.p>
 
-            <div className="flex justify-center">
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.32, delay: 0.24, ease: "easeOut" }}
+              className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 max-w-sm sm:max-w-none mx-auto"
+            >
               <a
                 href="#contact"
                 onClick={(e) => {
                   e.preventDefault();
                   scrollTo("contact");
                 }}
-                className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-10 py-3.5 rounded-full bg-primary hover:bg-primary-hover text-white text-sm sm:text-base font-medium shadow-soft transition-colors cursor-pointer"
+                className="btn-pill inline-flex items-center justify-center gap-2 min-h-[48px] px-8 sm:px-10 py-3.5 rounded-full bg-primary hover:bg-primary-hover text-white text-sm sm:text-base font-medium shadow-soft cursor-pointer"
               >
                 <span>Book Appointment</span>
-                <ArrowRight
-                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
+                <ArrowRight className="w-4 h-4 btn-arrow" aria-hidden="true" />
               </a>
-            </div>
-          </motion.div>
+
+              <a
+                href="tel:+919800000000"
+                className="btn-pill inline-flex items-center justify-center gap-2 min-h-[48px] px-8 py-3.5 rounded-full border border-white/80 bg-[#171723]/45 hover:bg-[#171723]/65 text-white text-sm sm:text-base font-medium backdrop-blur-sm"
+              >
+                <Phone className="w-4 h-4" aria-hidden="true" />
+                <span>Call Now</span>
+              </a>
+            </motion.div>
+          </div>
         </div>
       </div>
 
@@ -105,15 +122,17 @@ export default function Hero({ doctor }: { doctor?: DoctorProfile }) {
       <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-6">
-            <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-[#212122] font-normal mb-4 sm:mb-5">
-              Comprehensive Family Dentistry
-            </p>
-            <h2
-              className="font-display text-[#212122] font-medium leading-[1.09] tracking-[-0.03em]"
-              style={{ fontSize: "clamp(2rem, 3.8vw, 3.5rem)" }}
-            >
-              Top Quality Dentistry for the Whole Family
-            </h2>
+            <BlurFade yOffset={12}>
+              <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-[#212122] font-normal mb-4 sm:mb-5">
+                Comprehensive Family Dentistry
+              </p>
+              <h2
+                className="font-display text-[#212122] font-medium leading-[1.09] tracking-[-0.03em]"
+                style={{ fontSize: "clamp(2rem, 3.8vw, 3.5rem)" }}
+              >
+                Top Quality Dentistry for the Whole Family
+              </h2>
+            </BlurFade>
           </div>
 
           <div className="lg:col-span-6 lg:pt-9 space-y-5">

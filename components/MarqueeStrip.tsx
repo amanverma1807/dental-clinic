@@ -5,13 +5,9 @@ interface MarqueeStripProps {
 }
 
 const MARQUEE_ITEMS = [
-  "European Class-B Sterilization",
-  "Single-Sitting Painless Root Canal",
-  "Invisible Clear Aligners",
-  "Swiss Titanium Implants",
-  "Chairside 4K Diagnostics",
-  "Zero-Wait Scheduled Slots",
-  "Sunday Morning OPD Available",
+  "Class-B Sterilization",
+  "Single-Sitting Root Canals",
+  "Digital 4K Diagnostics",
 ];
 
 export default function MarqueeStrip({ className = "" }: MarqueeStripProps) {

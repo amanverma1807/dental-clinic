@@ -35,7 +35,7 @@ export default function PatientExperience() {
       className="py-14 sm:py-20 lg:py-24 bg-[#F7F9FB] border-b border-border scroll-mt-24 overflow-x-clip"
     >
       <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-10 sm:mb-12">
+        <BlurFade yOffset={12} className="max-w-2xl mb-10 sm:mb-12">
           <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-accent font-medium mb-3">
             Clinical Standards
           </p>
@@ -46,7 +46,7 @@ export default function PatientExperience() {
           >
             Built for your safety and peace of mind.
           </h2>
-        </div>
+        </BlurFade>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
           {REASONS.map((item, idx) => {

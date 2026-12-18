@@ -22,10 +22,59 @@ const NAV_LINKS = [
   { id: "contact", label: "Contact" },
 ];
 
+interface OpdStatus {
+  isOpen: boolean;
+  label: string;
+}
+
+function getKolkataOpdStatus(): OpdStatus {
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Kolkata",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).formatToParts(new Date());
+
+    const weekday = parts.find((p) => p.type === "weekday")?.value ?? "Mon";
+    const hour = Number(parts.find((p) => p.type === "hour")?.value ?? "0") % 24;
+    const minute = Number(parts.find((p) => p.type === "minute")?.value ?? "0");
+    const mins = hour * 60 + minute;
+
+    if (weekday === "Sun") {
+      if (mins >= 600 && mins < 810) {
+        return { isOpen: true, label: "Open now" };
+      }
+      if (mins < 600) {
+        return { isOpen: false, label: "Closed - opens at 10:00 AM" };
+      }
+      return { isOpen: false, label: "Closed - opens at 9:30 AM" };
+    }
+
+    // Mon–Sat 9:30 AM – 8:30 PM
+    if (mins >= 570 && mins < 1230) {
+      return { isOpen: true, label: "Open now" };
+    }
+    if (mins < 570) {
+      return { isOpen: false, label: "Closed - opens at 9:30 AM" };
+    }
+    // After 8:30 PM on Saturday, Sunday opens at 10:00 AM
+    if (weekday === "Sat") {
+      return { isOpen: false, label: "Closed - opens at 10:00 AM" };
+    }
+    return { isOpen: false, label: "Closed - opens at 9:30 AM" };
+  } catch {
+    return { isOpen: true, label: "Open now" };
+  }
+}
+
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
+  const [opdStatus, setOpdStatus] = useState<OpdStatus | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,6 +83,68 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    const updateStatus = () => setOpdStatus(getKolkataOpdStatus());
+    const initTimer = window.setTimeout(updateStatus, 0);
+    const intervalTimer = window.setInterval(updateStatus, 60_000);
+    return () => {
+      window.clearTimeout(initTimer);
+      window.clearInterval(intervalTimer);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      return;
+    }
+
+    const sectionIds = NAV_LINKS.map((link) => link.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (elements.length === 0 || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const visibleRatios = new Map<string, number>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          visibleRatios.set(
+            entry.target.id,
+            entry.isIntersecting ? entry.intersectionRatio : 0
+          );
+        }
+
+        let bestId = "";
+        let bestRatio = 0;
+        for (const id of sectionIds) {
+          const ratio = visibleRatios.get(id) ?? 0;
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestId = id;
+          }
+        }
+        if (bestRatio > 0) {
+          setActiveSection(bestId);
+        } else if (window.scrollY < 260) {
+          setActiveSection("");
+        }
+      },
+      {
+        rootMargin: "-25% 0px -45% 0px",
+        threshold: [0, 0.15, 0.4, 0.7],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  const effectiveActiveSection = pathname === "/" ? activeSection : "";
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -79,8 +190,19 @@ export default function Navbar() {
               <span>12th Main Road, Indiranagar, Bengaluru</span>
             </span>
             <span className="inline-flex items-center gap-1.5 font-medium text-[#212122]">
-              <span className="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true" />
-              <span>Demo &bull; OPD Open</span>
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  opdStatus === null
+                    ? "bg-[#55585E]"
+                    : opdStatus.isOpen
+                    ? "bg-success"
+                    : "bg-[#55585E]"
+                }`}
+                aria-hidden="true"
+              />
+              <span>
+                {opdStatus ? `Demo • ${opdStatus.label}` : "Demo"}
+              </span>
             </span>
           </div>
         </div>
@@ -112,25 +234,31 @@ export default function Navbar() {
         {/* Desktop Links + Pill CTA (#6F51C7) */}
         <div className="hidden lg:flex items-center gap-8">
           <div className="flex items-center gap-6 text-[15px] leading-[22.5px] font-normal text-[#55585E]">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.id}
-                href={`/#${link.id}`}
-                onClick={(e) => handleNavClick(e, link.id)}
-                className="px-2 py-2 hover:text-primary transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = effectiveActiveSection === link.id;
+              return (
+                <Link
+                  key={link.id}
+                  href={`/#${link.id}`}
+                  onClick={(e) => handleNavClick(e, link.id)}
+                  data-active={isActive ? "true" : "false"}
+                  className={`nav-link-underline px-2 py-2 rounded-sm transition-colors hover:text-[#212122] ${
+                    isActive ? "text-[#212122] font-medium" : ""
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
 
           <Link
             href="/#contact"
             onClick={(e) => handleNavClick(e, "contact")}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-sm font-medium transition-colors whitespace-nowrap"
+            className="btn-pill inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-sm font-medium whitespace-nowrap"
           >
             <span>Book Appointment</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 btn-arrow" aria-hidden="true" />
           </Link>
         </div>
 
@@ -139,7 +267,7 @@ export default function Navbar() {
           <Link
             href="/#contact"
             onClick={(e) => handleNavClick(e, "contact")}
-            className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs sm:text-sm font-medium transition-colors whitespace-nowrap"
+            className="btn-pill inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs sm:text-sm font-medium whitespace-nowrap"
           >
             Book
           </Link>
@@ -183,15 +311,15 @@ export default function Navbar() {
                 <Link
                   href="/#contact"
                   onClick={(e) => handleNavClick(e, "contact")}
-                  className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-sm font-medium transition-colors"
+                  className="btn-pill w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-sm font-medium"
                 >
                   <span>Book Appointment</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 btn-arrow" aria-hidden="true" />
                 </Link>
 
                 <a
                   href="tel:+919800000000"
-                  className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full border border-border bg-background text-foreground text-sm font-medium hover:bg-secondary transition-colors"
+                  className="btn-pill w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full border border-border bg-background text-foreground text-sm font-medium hover:bg-secondary"
                 >
                   <Phone className="w-4 h-4 text-primary" aria-hidden="true" />
                   <span>Call +91 98000 00000</span>

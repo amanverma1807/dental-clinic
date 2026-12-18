@@ -33,7 +33,7 @@ export default function Testimonials() {
     >
       <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
-          <div className="max-w-2xl">
+          <BlurFade yOffset={12} className="max-w-2xl">
             <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-primary font-medium mb-3">
               Sample reviews (Demo)
             </p>
@@ -44,7 +44,7 @@ export default function Testimonials() {
             >
               Calm visits, clearly explained.
             </h2>
-          </div>
+          </BlurFade>
 
           <p className="text-xs sm:text-sm text-[#55585E] max-w-sm">
             Sample layout placeholders for preview only—replace with verified patient feedback prior to clinic launch.

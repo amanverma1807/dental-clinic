@@ -92,7 +92,7 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
   return (
     <>
       <div
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-3 pointer-events-auto"
+        className="fixed bottom-[76px] md:bottom-6 right-4 md:right-6 z-40 flex items-center gap-3 pointer-events-auto"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
@@ -114,7 +114,7 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
           onClick={() => setModalOpen(!modalOpen)}
           aria-label="Open WhatsApp consultation desk"
           aria-describedby="whatsapp-tooltip"
-          className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-[0_6px_20px_rgba(37,211,102,0.4)] animate-whatsapp-float transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/40 focus-visible:ring-offset-2 cursor-pointer"
+          className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-[#0A2917] shadow-[0_6px_20px_rgba(37,211,102,0.4)] animate-whatsapp-float transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#0A2917]/40 focus-visible:ring-offset-2 cursor-pointer"
         >
           <svg
             className="w-7 h-7 fill-current"
@@ -136,7 +136,7 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
           >
             <div className="bg-[#171723] text-white p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-full bg-[#25D366] text-[#0A2917] flex items-center justify-center shrink-0">
                   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12.031 2C6.495 2 2 6.495 2 12.031c0 1.908.535 3.69 1.463 5.215L2 22l4.896-1.428A9.972 9.972 0 0012.031 22C17.568 22 22 17.505 22 12.031 22 6.495 17.568 2 12.031 2zm0 18.257c-1.592 0-3.08-.43-4.364-1.182l-.312-.185-3.23.942.946-3.149-.204-.326A8.22 8.22 0 013.774 12.03c0-4.553 3.704-8.257 8.257-8.257 4.553 0 8.257 3.704 8.257 8.257 0 4.553-3.704 8.257-8.257 8.257z" />
                   </svg>
@@ -182,11 +182,12 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
                 <input
                   id="wa-name-input"
                   type="text"
+                  autoComplete="name"
                   required
                   placeholder="e.g. Ananya Sharma"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-sm border border-border text-sm text-[#212122] focus:border-primary outline-none"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-sm border border-border text-sm text-[#212122] transition-shadow duration-200 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 focus-visible:outline-none focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15"
                 />
               </div>
 
@@ -197,11 +198,13 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
                 <input
                   id="wa-phone-input"
                   type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   required
                   placeholder="+91 98000 00000"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-sm border border-border text-sm text-[#212122] focus:border-primary outline-none"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-sm border border-border text-sm text-[#212122] transition-shadow duration-200 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 focus-visible:outline-none focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15"
                 />
               </div>
 
@@ -213,7 +216,7 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
                   id="wa-treatment-input"
                   value={treatment}
                   onChange={(e) => setTreatment(e.target.value)}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-sm border border-border text-sm text-[#212122] focus:border-primary outline-none bg-surface"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-sm border border-border text-sm text-[#212122] bg-surface transition-shadow duration-200 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 focus-visible:outline-none focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15"
                 >
                   <option value="General Dental Inquiry">General Dental Inquiry</option>
                   {treatmentOptions.map((item) => (
@@ -228,17 +231,18 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#20ba5a] disabled:bg-slate-300 text-white text-sm font-semibold shadow-soft transition-colors cursor-pointer"
+                aria-busy={isSubmitting}
+                className="btn-pill w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#22c35e] disabled:bg-slate-300 text-[#0A2917] text-sm font-semibold shadow-soft cursor-pointer"
               >
                 {isSubmitting ? (
                   <span className="flex items-center gap-2">
-                    <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <span className="w-4 h-4 border-2 border-[#0A2917]/30 border-t-[#0A2917] rounded-full animate-spin" />
                     <span>Connecting to WhatsApp...</span>
                   </span>
                 ) : (
                   <>
                     <span>Continue to WhatsApp Chat</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    <ArrowRight className="w-4 h-4 btn-arrow" aria-hidden="true" />
                   </>
                 )}
               </button>

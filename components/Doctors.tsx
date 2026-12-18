@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Award, CheckCircle2 } from "lucide-react";
+import { BlurFade } from "@/components/ui/blur-fade";
 import { CLINIC_DOCTOR_CONFIG } from "./doctorAsset";
 import { DoctorProfile } from "@/lib/types";
 
@@ -52,13 +53,13 @@ export default function Doctors({ doctor }: { doctor?: DoctorProfile }) {
             transition={{ duration: 0.35, ease: "easeOut" }}
             className="lg:col-span-6"
           >
-            <div className="relative w-full max-w-[520px] mx-auto lg:mx-0 aspect-[520/642] rounded-[14px] overflow-hidden bg-dark shadow-soft">
+            <div className="hover-zoom-group relative w-full max-w-[520px] mx-auto lg:mx-0 aspect-[520/642] rounded-[14px] overflow-hidden bg-dark shadow-soft">
               <Image
                 src={doc.imageSrc}
                 alt={doc.altText || doc.name}
                 fill
                 sizes="(max-width: 768px) 92vw, (max-width: 1024px) 520px, 520px"
-                className="object-cover object-top"
+                className="object-cover object-top hover-zoom-img"
               />
 
               {/* Solid Clinical-Teal Card (#0E7490 guarantees >= 5.3:1 contrast with white text) */}
@@ -84,7 +85,7 @@ export default function Doctors({ doctor }: { doctor?: DoctorProfile }) {
             transition={{ duration: 0.35, delay: 0.06, ease: "easeOut" }}
             className="lg:col-span-6 lg:pt-24 space-y-6"
           >
-            <div>
+            <BlurFade yOffset={12}>
               <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-[#212122] font-normal mb-4">
                 Impeccable Quality, Gentle Care
               </p>
@@ -98,7 +99,7 @@ export default function Doctors({ doctor }: { doctor?: DoctorProfile }) {
               <p className="font-display text-lg sm:text-2xl font-medium text-[#55585E] mt-3">
                 {doc.roleLabel} &bull; Sai Dental Clinic
               </p>
-            </div>
+            </BlurFade>
 
             <p className="text-base sm:text-[17px] text-[#55585E] leading-[1.65] max-w-xl">
               {doc.bio ||
@@ -128,10 +129,10 @@ export default function Doctors({ doctor }: { doctor?: DoctorProfile }) {
               <a
                 href="#contact"
                 onClick={scrollToContact}
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-10 py-4 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-sm font-medium transition-colors"
+                className="btn-pill inline-flex items-center justify-center gap-2 min-h-[48px] px-10 py-4 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-sm font-medium"
               >
                 <span>Our Treatments</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 btn-arrow" aria-hidden="true" />
               </a>
             </div>
           </motion.div>

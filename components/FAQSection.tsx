@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { BlurFade } from "@/components/ui/blur-fade";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import {
   Accordion,
@@ -44,7 +45,7 @@ export default function FAQSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left 50%: Heading + shadcn/ui Accordion */}
           <div className="lg:col-span-6 space-y-6">
-            <div>
+            <BlurFade yOffset={12}>
               <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-primary font-medium mb-3">
                 Patient Questions
               </p>
@@ -55,7 +56,7 @@ export default function FAQSection() {
               >
                 Reliable, Modern Dentistry
               </h2>
-            </div>
+            </BlurFade>
 
             <Accordion
               type="single"
@@ -95,7 +96,7 @@ export default function FAQSection() {
                 </div>
                 <div className="mt-4">
                   <div className="font-display text-5xl sm:text-[56px] font-bold leading-none tracking-tight text-white">
-                    <NumberTicker value={7} />
+                    7
                   </div>
                   <p className="text-sm text-cyan-50 mt-2 font-medium">
                     Days/Week OPD (Sunday: short hours)
@@ -113,7 +114,7 @@ export default function FAQSection() {
                     <span className="text-2xl font-medium ml-1">m</span>
                   </div>
                   <p className="text-sm text-[#CBC9CE] mt-2 font-medium">
-                    Class-B Sterile &bull; 4.9★ Demo Rating
+                    Class-B Sterile
                   </p>
                 </div>
               </div>

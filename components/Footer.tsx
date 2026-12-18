@@ -5,7 +5,7 @@ import { CalendarClock, MapPin, Phone, ToothbrushSparkles } from "lucide-react";
 export default function Footer() {
   return (
     <footer className="bg-[#171723] text-[#CBC9CE]">
-      <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 lg:pt-16 pb-24 sm:pb-12">
+      <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 lg:pt-16 pb-28 md:pb-12">
         {/* 3-Column Upper Grid (Ref: S18) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Column 1: Clinic & Contact */}

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Exact Reference Visual System (drahmedessamdental-com.html) */
+  /* Reference Visual System Tokens */
   --color-background: #f7f9fb;
   --color-foreground: #212122;
   --color-primary: #6f51c7;
@@ -32,18 +32,18 @@
   --color-dental-muted: #475569;
   --color-dental-border: #d4e5e9;
 
-  /* Typography (2 Fonts Max: Plus Jakarta Sans + DM Sans) */
+  /* Typography */
   --font-display: var(--font-display), system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-display), system-ui, -apple-system, sans-serif;
 
-  /* Radii matching reference HTML (14px cards, 30px/pill CTAs) */
+  /* Radii */
   --radius-sm: 0.375rem;
   --radius-md: 0.875rem;
   --radius-lg: 1.25rem;
   --radius-pill: 9999px;
 
-  /* Accordion Animations */
+  /* FAQ Accordion 200ms Height Transition */
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
 }
@@ -91,7 +91,6 @@ body {
   letter-spacing: -0.03em;
 }
 
-/* Subtle Elevation Helpers */
 .shadow-soft {
   box-shadow: 0 8px 28px -6px rgba(23, 23, 35, 0.08), 0 2px 6px -1px rgba(23, 23, 35, 0.04);
 }
@@ -104,7 +103,6 @@ body {
   box-shadow: var(--shadow-elevated);
 }
 
-/* Dark Glass Overlay Surface */
 .glass-surface-dark {
   background: rgba(23, 23, 35, 0.9);
   backdrop-filter: blur(12px);
@@ -112,7 +110,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-/* Accessible Focus Styling */
+/* Visible Focus Rings on All Interactive Elements */
 :focus-visible {
   outline: 2px solid #6f51c7;
   outline-offset: 2px;
@@ -122,6 +120,96 @@ body {
 ::selection {
   background: #6f51c7;
   color: #ffffff;
+}
+
+/* Subtle Pill CTA Motion (hover lift 1px + soft shadow, press 0.97, arrow nudge 3px) */
+.btn-pill {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out, background-color 200ms ease-out, border-color 200ms ease-out, color 200ms ease-out;
+}
+
+.btn-pill:active {
+  transform: scale(0.97);
+}
+
+.btn-pill .btn-arrow {
+  transition: transform 200ms ease-out;
+}
+
+@media (hover: hover) {
+  .btn-pill:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px -6px rgba(23, 23, 35, 0.18);
+  }
+
+  .btn-pill:active {
+    transform: scale(0.97);
+  }
+
+  .btn-pill:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+}
+
+/* Navbar Link Left-to-Right Underline */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.25rem;
+  height: 2px;
+  background-color: #6f51c7;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease-out;
+}
+
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .nav-link-underline:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Treatment Card Subtle Hover (4px lift, low-opacity #6F51C7 border, 1.06 icon scale) */
+.treatment-card {
+  transition: transform 220ms ease-out, border-color 220ms ease-out, background-color 220ms ease-out, box-shadow 220ms ease-out;
+}
+
+.treatment-card-icon {
+  transition: transform 220ms ease-out, border-color 220ms ease-out;
+}
+
+@media (hover: hover) {
+  .treatment-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(111, 81, 199, 0.45);
+    background-color: #ffffff;
+    box-shadow: 0 12px 28px -8px rgba(23, 23, 35, 0.1);
+  }
+
+  .treatment-card:hover .treatment-card-icon {
+    transform: scale(1.06);
+    border-color: rgba(111, 81, 199, 0.35);
+  }
+}
+
+/* Doctors Portrait & Gallery Slide Slow Zoom (1.0 -> 1.03 on hover only) */
+.hover-zoom-img {
+  transition: transform 280ms ease-out;
+}
+
+@media (hover: hover) {
+  .hover-zoom-group:hover .hover-zoom-img {
+    transform: scale(1.03);
+  }
 }
 
 /* Accordion Keyframes */
@@ -156,7 +244,7 @@ body {
 .marquee-track-auto {
   display: flex;
   width: max-content;
-  animation: continuousMarquee 28s linear infinite;
+  animation: continuousMarquee 24s linear infinite;
   will-change: transform;
 }
 
@@ -186,10 +274,17 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track-auto,
   .animate-whatsapp-float,
+  .btn-pill,
+  .btn-pill .btn-arrow,
+  .nav-link-underline::after,
+  .treatment-card,
+  .treatment-card-icon,
+  .hover-zoom-img,
   [data-state="open"],
   [data-state="closed"] {
     animation: none !important;
     transition: none !important;
+    transform: none !important;
   }
 }
 

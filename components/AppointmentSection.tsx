@@ -6,14 +6,29 @@ import { motion, useReducedMotion } from "motion/react";
 import {
   AlertTriangle,
   ArrowRight,
-  CalendarCheck,
   CalendarClock,
+  CheckCircle2,
   MapPin,
   MessageCircle,
   Phone,
 } from "lucide-react";
+import { BlurFade } from "@/components/ui/blur-fade";
 import { Treatment } from "@/lib/types";
 import { DEFAULT_TREATMENTS } from "@/lib/data";
+
+function isValidIndianPhone(raw: string): boolean {
+  const digits = raw.replace(/\D/g, "");
+  let national = digits;
+  if (digits.length === 12 && digits.startsWith("91")) {
+    national = digits.slice(2);
+  } else if (digits.length === 11 && digits.startsWith("0")) {
+    national = digits.slice(1);
+  }
+  return /^[6-9]\d{9}$/.test(national);
+}
+
+const FORM_INPUT_CLASS =
+  "w-full min-h-[44px] px-3.5 py-2 rounded-sm border border-border bg-surface text-sm text-[#212122] transition-shadow duration-200 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15 focus-visible:outline-none focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15";
 
 const OPD_SHIFTS = [
   {
@@ -79,14 +94,15 @@ export default function AppointmentSection({
     setSubmitError(null);
 
     const trimmedName = formData.name.trim();
-    const digitsOnly = formData.phone.trim().replace(/\D/g, "");
 
     if (!trimmedName) {
       setSubmitError("Please enter the patient's name.");
       return;
     }
-    if (digitsOnly.length < 8) {
-      setSubmitError("Please enter a valid phone number (at least 8 digits).");
+    if (!isValidIndianPhone(formData.phone)) {
+      setSubmitError(
+        "Please enter a valid 10-digit Indian mobile number (with or without +91)."
+      );
       return;
     }
 
@@ -136,7 +152,7 @@ export default function AppointmentSection({
       className="py-16 sm:py-20 lg:py-24 bg-[#171723] text-white border-b border-[#34343F] scroll-mt-24 overflow-x-clip"
     >
       <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-10 sm:mb-12">
+        <BlurFade yOffset={12} className="max-w-2xl mb-10 sm:mb-12">
           <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-[#35B8C0] font-medium mb-3">
             Book Visit &amp; Location
           </p>
@@ -150,7 +166,7 @@ export default function AppointmentSection({
           <p className="mt-3 text-base text-[#CBC9CE] leading-relaxed">
             Reserve a zero-wait consultation slot in Indiranagar, Bengaluru or call our reception desk directly.
           </p>
-        </div>
+        </BlurFade>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Clinic Info, Timings & Direct Contact */}
@@ -175,10 +191,10 @@ export default function AppointmentSection({
                 href="https://maps.google.com/?q=12th+Main+Road,+Indiranagar,+Bengaluru+560038"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 min-h-[44px] mt-2 text-xs font-semibold text-white hover:text-[#35B8C0] underline transition-colors"
+                className="inline-flex items-center gap-1.5 min-h-[44px] mt-2 text-xs font-semibold text-white hover:text-[#35B8C0] underline transition-colors rounded-sm"
               >
                 <MapPin className="w-4 h-4 text-[#35B8C0]" aria-hidden="true" />
-                <span>Open in Google Maps</span>
+                <span>Get Directions</span>
               </a>
             </div>
 
@@ -212,7 +228,7 @@ export default function AppointmentSection({
             <div className="pt-5 border-t border-[#34343F] flex flex-col sm:flex-row gap-3">
               <a
                 href="tel:+919800000000"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-5 rounded-full bg-white text-[#171723] text-xs sm:text-sm font-semibold hover:bg-[#E4E9ED] transition-colors"
+                className="btn-pill inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-5 rounded-full bg-white text-[#171723] text-xs sm:text-sm font-semibold hover:bg-[#E4E9ED]"
               >
                 <Phone className="w-4 h-4 text-[#6F51C7]" aria-hidden="true" />
                 <span>+91 98000 00000</span>
@@ -222,7 +238,7 @@ export default function AppointmentSection({
                 href="https://wa.me/919800000000"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-5 rounded-full bg-[#171723] text-white text-xs sm:text-sm font-semibold border border-[#34343F] hover:border-[#35B8C0] transition-colors"
+                className="btn-pill inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-5 rounded-full bg-[#171723] text-white text-xs sm:text-sm font-semibold border border-[#34343F] hover:border-[#35B8C0]"
               >
                 <MessageCircle className="w-4 h-4 text-[#25D366]" aria-hidden="true" />
                 <span>WhatsApp Desk</span>
@@ -236,10 +252,22 @@ export default function AppointmentSection({
             className="lg:col-span-7 rounded-[14px] bg-surface text-[#212122] p-6 sm:p-8 shadow-elevated"
           >
             {submitted ? (
-              <div className="space-y-4 text-center py-6" role="status" aria-live="polite">
-                <div className="w-12 h-12 rounded-full bg-secondary text-primary flex items-center justify-center mx-auto">
-                  <CalendarCheck className="w-6 h-6 text-primary" aria-hidden="true" />
-                </div>
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                className="space-y-4 text-center py-6"
+                role="status"
+                aria-live="polite"
+              >
+                <motion.div
+                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.24, delay: 0.06, ease: "easeOut" }}
+                  className="w-12 h-12 rounded-full bg-secondary text-primary flex items-center justify-center mx-auto"
+                >
+                  <CheckCircle2 className="w-6 h-6 text-primary" aria-hidden="true" />
+                </motion.div>
 
                 <div className="space-y-1.5">
                   <h3 className="text-xl font-medium text-[#212122] font-display">
@@ -256,20 +284,20 @@ export default function AppointmentSection({
                     href={whatsappDirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#25D366] text-white text-sm font-semibold shadow-soft hover:bg-[#1eb353] transition-colors"
+                    className="btn-pill w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#25D366] text-[#0A2917] text-sm font-semibold shadow-soft hover:bg-[#22c35e]"
                   >
                     <span>Confirm via WhatsApp</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    <ArrowRight className="w-4 h-4 btn-arrow" aria-hidden="true" />
                   </a>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full bg-[#F7F9FB] text-[#212122] border border-border text-sm font-semibold hover:bg-muted transition-colors cursor-pointer"
+                    className="btn-pill w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full bg-[#F7F9FB] text-[#212122] border border-border text-sm font-semibold hover:bg-muted cursor-pointer"
                   >
                     Edit Details
                   </button>
                 </div>
-              </div>
+              </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                 <div className="flex items-center justify-between border-b border-border pb-3">
@@ -287,11 +315,12 @@ export default function AppointmentSection({
                     <input
                       id="name-input"
                       type="text"
+                      autoComplete="name"
                       required
                       placeholder="e.g. Ramesh Kumar"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full min-h-[44px] px-3.5 py-2 rounded-sm border border-border bg-surface text-sm text-[#212122] focus:border-primary outline-none"
+                      className={FORM_INPUT_CLASS}
                     />
                   </div>
 
@@ -302,14 +331,16 @@ export default function AppointmentSection({
                     <input
                       id="phone-input"
                       type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
                       required
                       placeholder="+91 98000 00000"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full min-h-[44px] px-3.5 py-2 rounded-sm border border-border bg-surface text-sm text-[#212122] focus:border-primary outline-none"
+                      className={FORM_INPUT_CLASS}
                     />
                     <p className="text-xs text-[#55585E]">
-                      Used only by reception to confirm your slot.
+                      10-digit Indian mobile number (+91 allowed).
                     </p>
                   </div>
                 </div>
@@ -323,7 +354,7 @@ export default function AppointmentSection({
                       id="treatment-input"
                       value={formData.service}
                       onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                      className="w-full min-h-[44px] px-3.5 py-2 rounded-sm border border-border bg-surface text-sm text-[#212122] focus:border-primary outline-none"
+                      className={FORM_INPUT_CLASS}
                     >
                       {treatmentOptions.map((item) => (
                         <option key={item.id || item.slug} value={item.title}>
@@ -333,6 +364,7 @@ export default function AppointmentSection({
                       <option value="General Checkup & Consultation">
                         General Checkup &amp; Consultation
                       </option>
+                      <option value="Not sure yet">Not sure yet</option>
                     </select>
                   </div>
 
@@ -348,7 +380,7 @@ export default function AppointmentSection({
                       onChange={(e) =>
                         setFormData({ ...formData, preferredDate: e.target.value })
                       }
-                      className="w-full min-h-[44px] px-3.5 py-2 rounded-sm border border-border bg-surface text-sm text-[#212122] focus:border-primary outline-none"
+                      className={FORM_INPUT_CLASS}
                     />
                   </div>
                 </div>
@@ -417,23 +449,29 @@ export default function AppointmentSection({
                   </div>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-8 py-3.5 rounded-full bg-primary hover:bg-primary-hover disabled:bg-slate-400 text-white text-sm sm:text-base font-medium shadow-soft transition-colors cursor-pointer disabled:cursor-not-allowed"
-                >
-                  {isSubmitting ? (
-                    <span className="flex items-center gap-2">
-                      <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      <span>Recording Request...</span>
-                    </span>
-                  ) : (
-                    <>
-                      <span>Request Appointment</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </>
-                  )}
-                </button>
+                <div className="space-y-2">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    aria-busy={isSubmitting}
+                    className="btn-pill w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-8 py-3.5 rounded-full bg-primary hover:bg-primary-hover disabled:bg-slate-400 text-white text-sm sm:text-base font-medium shadow-soft cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    {isSubmitting ? (
+                      <span className="flex items-center gap-2">
+                        <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                        <span>Recording Request...</span>
+                      </span>
+                    ) : (
+                      <>
+                        <span>Request Appointment</span>
+                        <ArrowRight className="w-4 h-4 btn-arrow" aria-hidden="true" />
+                      </>
+                    )}
+                  </button>
+                  <p className="text-xs text-[#55585E] text-center">
+                    We&apos;ll call to confirm your slot.
+                  </p>
+                </div>
               </form>
             )}
           </div>
