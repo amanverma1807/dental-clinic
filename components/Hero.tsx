@@ -43,7 +43,7 @@ export default function Hero({ doctor }: { doctor?: DoctorProfile }) {
           aria-hidden="true"
         >
           <Image
-            src="/images/dental-suite.jpg"
+            src="/images/hero-suite.jpg"
             alt="Calm, modern dental operatory suite at Sai Dental Clinic"
             fill
             priority

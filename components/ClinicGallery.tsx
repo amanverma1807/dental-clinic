@@ -23,7 +23,7 @@ const GALLERY_SLIDES = [
     imgClass: "object-cover object-center",
   },
   {
-    src: "/images/dental-suite.jpg",
+    src: "/images/hero-suite.jpg",
     alt: "Modern daylight dental operatory suite overlooking greenery in Indiranagar",
     label: "Operatory Suite",
     caption:

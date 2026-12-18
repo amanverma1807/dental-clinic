@@ -25,6 +25,21 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
   const [treatment, setTreatment] = useState("General Dental Inquiry");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [stickyBarActive, setStickyBarActive] = useState(false);
+
+  useEffect(() => {
+    const heroEl = document.getElementById("hero");
+    if (!heroEl) return;
+
+    const updateClearance = () => {
+      const rect = heroEl.getBoundingClientRect();
+      setStickyBarActive(rect.bottom <= 80);
+    };
+
+    updateClearance();
+    window.addEventListener("scroll", updateClearance, { passive: true });
+    return () => window.removeEventListener("scroll", updateClearance);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -92,7 +107,9 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
   return (
     <>
       <div
-        className="fixed bottom-[76px] md:bottom-6 right-4 md:right-6 z-40 flex items-center gap-3 pointer-events-auto"
+        className={`fixed right-4 md:bottom-6 md:right-6 z-40 flex items-center gap-3 pointer-events-auto transition-[bottom] duration-200 ease-out ${
+          stickyBarActive ? "bottom-[76px]" : "bottom-4"
+        }`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >

@@ -138,7 +138,11 @@ export default function Doctors({ doctor }: { doctor?: DoctorProfile }) {
               className="hover-zoom-group relative w-full max-w-[520px] mx-auto lg:mx-0 aspect-[520/642] rounded-[14px] overflow-hidden bg-dark shadow-soft"
             >
               <Image
-                src={doc.imageSrc}
+                src={
+                  doc.imageSrc === "/images/dentist-doctor.jpg"
+                    ? "/images/doctor-portrait.jpg"
+                    : doc.imageSrc
+                }
                 alt={doc.altText || doc.name}
                 fill
                 sizes="(max-width: 768px) 92vw, (max-width: 1024px) 520px, 520px"
@@ -148,9 +152,9 @@ export default function Doctors({ doctor }: { doctor?: DoctorProfile }) {
               {/* Solid Clinical-Teal Card (#0E7490 guarantees >= 5.3:1 contrast with white text) */}
               <div
                 ref={badgeRef}
-                className="absolute bottom-4 left-4 right-4 sm:right-auto sm:w-[62%] max-w-[330px] rounded-[14px] bg-[#0E7490] px-6 py-6 sm:px-8 sm:py-10 text-white shadow-soft will-change-transform"
+                className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-auto sm:w-[62%] max-w-[330px] rounded-[14px] bg-[#0E7490] px-5 py-4 sm:px-8 sm:py-9 text-white shadow-soft will-change-transform"
               >
-                <div className="font-display text-2xl sm:text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-white">
+                <div className="font-display text-xl sm:text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-white">
                   {doc.name}
                 </div>
                 <div className="text-xs sm:text-sm text-cyan-50 mt-2 leading-snug">
@@ -197,7 +201,7 @@ export default function Doctors({ doctor }: { doctor?: DoctorProfile }) {
               {CLINICAL_CREDENTIALS.map((item) => (
                 <li
                   key={item.title}
-                  className="doctor-credential-row group py-4 sm:py-5 px-2 -mx-2 rounded-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 transition-colors duration-200 hover:bg-surface/80"
+                  className="doctor-credential-row group py-4 sm:py-5 px-0 sm:px-2 sm:-mx-2 rounded-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 transition-colors duration-200 hover:bg-surface/80"
                 >
                   <span className="inline-flex items-center gap-2.5 text-sm sm:text-base font-medium text-[#212122] transition-transform duration-200 group-hover:translate-x-1">
                     <CheckCircle2 className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />

@@ -169,29 +169,29 @@ export default function Navbar() {
       }`}
     >
       {/* Top Utility Bar (Ref: S1 #FAFAFA light neutral bar) */}
-      <div className="bg-[#FAFAFA] text-[#55585E] text-[13px] leading-[18px] py-1.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[1320px] mx-auto flex items-center justify-between gap-3 min-w-0">
-          <div className="flex items-center gap-4 min-w-0">
+      <div className="bg-[#FAFAFA] text-[#55585E] text-[11px] sm:text-[13px] leading-[18px] py-1.5 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1320px] mx-auto flex items-center justify-between gap-2 sm:gap-3 min-w-0">
+          <div className="flex items-center gap-4 shrink-0">
             <span className="hidden md:inline truncate">
               Mon–Sat 9:30 AM – 8:30 PM &bull; Sun 10 AM – 1:30 PM
             </span>
             <a
               href="tel:+919800000000"
-              className="inline-flex items-center gap-1.5 font-medium text-[#212122] hover:text-primary transition-colors shrink-0 py-0.5"
+              className="inline-flex items-center gap-1.5 font-medium text-[#212122] hover:text-primary transition-colors shrink-0 py-0.5 whitespace-nowrap"
             >
               <Phone className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
               <span>+91 98000 00000</span>
             </a>
           </div>
 
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-4 min-w-0">
             <span className="hidden sm:inline-flex items-center gap-1.5 truncate">
               <MapPin className="w-3.5 h-3.5 text-primary shrink-0" aria-hidden="true" />
               <span>12th Main Road, Indiranagar, Bengaluru</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#212122]">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#212122] min-w-0">
               <span
-                className={`w-1.5 h-1.5 rounded-full ${
+                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                   opdStatus === null
                     ? "bg-[#55585E]"
                     : opdStatus.isOpen
@@ -200,7 +200,7 @@ export default function Navbar() {
                 }`}
                 aria-hidden="true"
               />
-              <span>
+              <span className="truncate">
                 {opdStatus ? `Demo • ${opdStatus.label}` : "Demo"}
               </span>
             </span>
@@ -222,7 +222,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex flex-col min-w-0">
-            <span className="text-lg sm:text-xl font-medium text-[#212122] font-display tracking-tight leading-tight truncate">
+            <span className="text-base sm:text-xl font-medium text-[#212122] font-display tracking-tight leading-tight truncate">
               Sai Dental Clinic
             </span>
             <span className="text-xs text-[#55585E] font-normal truncate hidden sm:block">

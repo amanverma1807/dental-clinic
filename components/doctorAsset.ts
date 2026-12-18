@@ -30,7 +30,7 @@ export interface DoctorAssetConfig {
 
 export const CLINIC_DOCTOR_CONFIG: DoctorAssetConfig = {
   // Demo placeholder photo path (replace with actual doctor's portrait)
-  imageSrc: "/images/dentist-doctor.jpg",
+  imageSrc: "/images/doctor-portrait.jpg",
   altText: "Dr. Vikram Sharma, Senior Dental Surgeon and Implantologist at Sai Dental Clinic (Demo Placeholder)",
   name: "Dr. Vikram Sharma",
   qualifications: "BDS, MDS (Prosthodontics & Implants)",

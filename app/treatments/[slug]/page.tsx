@@ -178,7 +178,7 @@ export default async function TreatmentDetailPage({ params }: TreatmentPageProps
               <div className="lg:col-span-5">
                 <div className="relative aspect-[4/3] w-full rounded-[14px] overflow-hidden bg-[#171723] shadow-soft">
                   <Image
-                    src="/images/dental-suite.jpg"
+                    src="/images/hero-suite.jpg"
                     alt={`${treatment.title} suite at Sai Dental Clinic`}
                     fill
                     priority
