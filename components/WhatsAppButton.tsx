@@ -96,9 +96,8 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        {/* Tooltip on Desktop Hover */}
         <div
-          className={`hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary text-white text-xs font-medium shadow-md border border-white/20 transition-all duration-300 ${
+          className={`hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-[#171723] text-white text-xs font-medium shadow-md border border-[#34343F] transition-all duration-300 ${
             isHovered && !modalOpen
               ? "opacity-100 translate-x-0"
               : "opacity-0 translate-x-2 pointer-events-none"
@@ -110,7 +109,6 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
           <span>Chat with Clinic Reception</span>
         </div>
 
-        {/* Floating Breathing Button */}
         <button
           type="button"
           onClick={() => setModalOpen(!modalOpen)}
@@ -128,28 +126,26 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
         </button>
       </div>
 
-      {/* Pre-Chat Consultation Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-black/45 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-3 sm:p-4 bg-[#171723]/55 backdrop-blur-xs">
           <div
-            className="w-full max-w-md rounded-md bg-surface border border-border shadow-2xl overflow-hidden"
+            className="w-full max-w-md rounded-[14px] bg-surface border border-border shadow-elevated overflow-hidden"
             role="dialog"
             aria-modal="true"
             aria-labelledby="whatsapp-modal-title"
           >
-            {/* Header */}
-            <div className="bg-primary text-white p-4 flex items-center justify-between gap-3">
+            <div className="bg-[#171723] text-white p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-sm bg-[#25D366] text-white flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0">
                   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12.031 2C6.495 2 2 6.495 2 12.031c0 1.908.535 3.69 1.463 5.215L2 22l4.896-1.428A9.972 9.972 0 0012.031 22C17.568 22 22 17.505 22 12.031 22 6.495 17.568 2 12.031 2zm0 18.257c-1.592 0-3.08-.43-4.364-1.182l-.312-.185-3.23.942.946-3.149-.204-.326A8.22 8.22 0 013.774 12.03c0-4.553 3.704-8.257 8.257-8.257 4.553 0 8.257 3.704 8.257 8.257 0 4.553-3.704 8.257-8.257 8.257z" />
                   </svg>
                 </div>
                 <div>
-                  <h3 id="whatsapp-modal-title" className="text-sm font-bold text-white">
+                  <h3 id="whatsapp-modal-title" className="text-sm font-semibold text-white">
                     Sai Dental Clinic &bull; WhatsApp Desk
                   </h3>
-                  <p className="text-xs text-secondary/85">
+                  <p className="text-xs text-[#CBC9CE]">
                     Direct reception consultation
                   </p>
                 </div>
@@ -158,16 +154,15 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="w-9 h-9 rounded-sm flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-full flex items-center justify-center text-[#CBC9CE] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 aria-label="Close WhatsApp dialog"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Body */}
-            <form onSubmit={handlePreChatSubmit} className="p-5 space-y-4 bg-surface text-foreground" noValidate>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            <form onSubmit={handlePreChatSubmit} className="p-5 space-y-4 bg-surface text-[#212122]" noValidate>
+              <p className="text-xs sm:text-sm text-[#55585E] leading-relaxed">
                 Enter your details to connect with our clinical team. Your inquiry is logged for faster reception triage.
               </p>
 
@@ -181,7 +176,7 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
               )}
 
               <div className="space-y-1.5">
-                <label htmlFor="wa-name-input" className="text-xs font-bold text-primary block">
+                <label htmlFor="wa-name-input" className="text-xs font-semibold text-[#212122] block">
                   Your Full Name *
                 </label>
                 <input
@@ -191,12 +186,12 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
                   placeholder="e.g. Ananya Sharma"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-sm border border-border text-sm text-foreground focus:border-accent outline-none"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-sm border border-border text-sm text-[#212122] focus:border-primary outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="wa-phone-input" className="text-xs font-bold text-primary block">
+                <label htmlFor="wa-phone-input" className="text-xs font-semibold text-[#212122] block">
                   Mobile Number *
                 </label>
                 <input
@@ -206,19 +201,19 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
                   placeholder="+91 98000 00000"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-sm border border-border text-sm text-foreground focus:border-accent outline-none"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-sm border border-border text-sm text-[#212122] focus:border-primary outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="wa-treatment-input" className="text-xs font-bold text-primary block">
+                <label htmlFor="wa-treatment-input" className="text-xs font-semibold text-[#212122] block">
                   Treatment / Reason for Visit
                 </label>
                 <select
                   id="wa-treatment-input"
                   value={treatment}
                   onChange={(e) => setTreatment(e.target.value)}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-sm border border-border text-sm text-foreground focus:border-accent outline-none bg-surface"
+                  className="w-full min-h-[44px] px-3 py-2 rounded-sm border border-border text-sm text-[#212122] focus:border-primary outline-none bg-surface"
                 >
                   <option value="General Dental Inquiry">General Dental Inquiry</option>
                   {treatmentOptions.map((item) => (
@@ -233,7 +228,7 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-sm bg-[#25D366] hover:bg-[#20ba5a] disabled:bg-slate-300 text-white text-sm font-bold shadow-soft transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#20ba5a] disabled:bg-slate-300 text-white text-sm font-semibold shadow-soft transition-colors cursor-pointer"
               >
                 {isSubmitting ? (
                   <span className="flex items-center gap-2">
@@ -248,13 +243,13 @@ export default function WhatsAppButton({ treatments }: { treatments?: Treatment[
                 )}
               </button>
 
-              <div className="text-center pt-2 border-t border-border/60">
+              <div className="text-center pt-2 border-t border-border">
                 <a
                   href={directWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setModalOpen(false)}
-                  className="inline-flex items-center gap-1 text-xs text-accent hover:underline py-1"
+                  className="inline-flex items-center justify-center gap-1 min-h-[36px] text-xs font-medium text-primary hover:underline py-1"
                 >
                   <span>Skip &amp; open WhatsApp directly</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

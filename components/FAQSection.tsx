@@ -1,12 +1,23 @@
 "use client";
 
-import React, { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import React from "react";
+import Image from "next/image";
+import { NumberTicker } from "@/components/ui/number-ticker";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 const FAQS = [
   {
+    q: "Do I need an appointment before visiting?",
+    a: "Yes, scheduled slots allow us to prepare your operatory suite in advance and avoid crowded waiting. Same-day urgent pain slots are reserved daily—call +91 98000 00000 for immediate triage.",
+  },
+  {
     q: "Is a single-sitting root canal painful?",
-    a: "No. We apply a topical numbing gel before administering local anesthesia, and use computer-guided rotary instruments to complete most root canals comfortably in one 45-minute visit.",
+    a: "No. We apply a topical surface numbing gel before administering local anesthesia, and use computer-guided rotary instruments so most root canals complete comfortably in one 45–60 minute visit.",
   },
   {
     q: "How do you ensure instrument sterilization?",
@@ -14,80 +25,100 @@ const FAQS = [
   },
   {
     q: "How long does a dental implant procedure take?",
-    a: "Implant placement itself typically takes 45 to 60 minutes under local anesthesia. After healing (usually 8 to 12 weeks for bone integration), the custom ceramic crown is fixed.",
+    a: "Implant placement typically takes 45 to 60 minutes under local anesthesia. After healing (usually 8 to 12 weeks for bone integration), the custom ceramic crown is attached.",
   },
   {
-    q: "Do you explain treatment options and costs before starting?",
-    a: "Yes. Using our chairside 4K intraoral camera and digital X-rays, the doctor walks you through what is happening, discusses conservative alternatives, and shares a clear fee estimate before any procedure.",
-  },
-  {
-    q: "Are Sunday appointments or urgent pain slots available?",
-    a: "Yes. Our Sunday morning OPD runs from 10:00 AM to 01:30 PM, and we reserve daily priority slots for sudden toothaches, swelling, or broken teeth. Call +91 98000 00000 for urgent triage.",
+    q: "Do you explain treatment options and costs first?",
+    a: "Yes. Using our chairside 4K intraoral camera and digital X-rays, the doctor explains every finding, discusses conservative alternatives, and shares a clear written estimate before any procedure.",
   },
 ];
 
 export default function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   return (
     <section
       id="faq"
-      className="py-14 sm:py-20 bg-background border-b border-border scroll-mt-24 sm:scroll-mt-28"
+      aria-labelledby="faq-heading"
+      className="py-14 sm:py-20 lg:py-28 bg-surface border-b border-border scroll-mt-24 overflow-x-clip"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="mb-8 sm:mb-10">
-          <span className="text-xs font-bold uppercase tracking-wider text-accent block mb-2">
-            Patient Questions
-          </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-normal text-primary font-display tracking-tight">
-            Common questions before your visit.
-          </h2>
-        </div>
-
-        <div className="space-y-3">
-          {FAQS.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            const panelId = `faq-panel-${idx}`;
-            const buttonId = `faq-button-${idx}`;
-
-            return (
-              <div
-                key={item.q}
-                className="rounded-md bg-surface border border-border overflow-hidden"
+      <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left 50%: Heading + shadcn/ui Accordion */}
+          <div className="lg:col-span-6 space-y-6">
+            <div>
+              <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-primary font-medium mb-3">
+                Patient Questions
+              </p>
+              <h2
+                id="faq-heading"
+                className="font-display text-[#212122] font-medium leading-[1.09] tracking-[-0.03em]"
+                style={{ fontSize: "clamp(2rem, 3.8vw, 3.5rem)" }}
               >
-                <h3>
-                  <button
-                    id={buttonId}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="w-full min-h-[52px] px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-muted/60 transition-colors cursor-pointer"
-                  >
-                    <span className="text-sm sm:text-base font-semibold text-primary">
-                      {item.q}
-                    </span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-accent shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                </h3>
-                {isOpen && (
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    className="px-5 pb-4 pt-1 text-sm text-muted-foreground leading-relaxed border-t border-border/50"
-                  >
+                Reliable, Modern Dentistry
+              </h2>
+            </div>
+
+            <Accordion
+              type="single"
+              collapsible
+              defaultValue="faq-0"
+              className="border-t border-border"
+            >
+              {FAQS.map((item, idx) => (
+                <AccordionItem key={item.q} value={`faq-${idx}`}>
+                  <AccordionTrigger className="text-base sm:text-[18px] font-medium text-[#212122]">
+                    {item.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm sm:text-base text-[#55585E]">
                     {item.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+
+          {/* Right 50%: Diagnostic Visual + Dual Teal & Dark Spring-Physics NumberTicker Cards */}
+          <div className="lg:col-span-6 space-y-5">
+            <div className="relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-[#171723] shadow-soft">
+              <Image
+                src="/images/jaw_x_ray.jpeg"
+                alt="Digital jaw radiograph used for clear chairside treatment walkthroughs"
+                fill
+                sizes="(max-width: 1024px) 100vw, 48vw"
+                className="object-contain p-4"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="rounded-[14px] bg-[#0E7490] text-white p-7 sm:p-8 flex flex-col justify-between min-h-[176px]">
+                <div className="text-xs font-semibold uppercase tracking-wider text-cyan-100">
+                  OPD Availability
+                </div>
+                <div className="mt-4">
+                  <div className="font-display text-5xl sm:text-[56px] font-bold leading-none tracking-tight text-white">
+                    <NumberTicker value={7} />
                   </div>
-                )}
+                  <p className="text-sm text-cyan-50 mt-2 font-medium">
+                    Days/Week OPD (Sunday: short hours)
+                  </p>
+                </div>
               </div>
-            );
-          })}
+
+              <div className="rounded-[14px] bg-[#171723] text-white p-7 sm:p-8 flex flex-col justify-between min-h-[176px]">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#CBC9CE]">
+                  Typical Single-Sitting RCT
+                </div>
+                <div className="mt-4">
+                  <div className="font-display text-5xl sm:text-[56px] font-bold leading-none tracking-tight text-white">
+                    <NumberTicker value={45} />
+                    <span className="text-2xl font-medium ml-1">m</span>
+                  </div>
+                  <p className="text-sm text-[#CBC9CE] mt-2 font-medium">
+                    Class-B Sterile &bull; 4.9★ Demo Rating
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

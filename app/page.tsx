@@ -1,11 +1,14 @@
-import React from "react";
+import React, { Suspense } from "react";
 import Navbar from "@/components/Navbar";
-import MarqueeStrip from "@/components/MarqueeStrip";
 import Hero from "@/components/Hero";
-import Treatments from "@/components/Treatments";
+import MarqueeStrip from "@/components/MarqueeStrip";
 import Doctors from "@/components/Doctors";
+import PhilosophyBanner from "@/components/PhilosophyBanner";
+import Treatments from "@/components/Treatments";
+import ClinicGallery from "@/components/ClinicGallery";
 import PatientExperience from "@/components/PatientExperience";
 import FAQSection from "@/components/FAQSection";
+import Testimonials from "@/components/Testimonials";
 import AppointmentSection from "@/components/AppointmentSection";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -20,38 +23,56 @@ export default async function Home() {
   ]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground relative selection:bg-secondary selection:text-primary">
-      {/* Navigation */}
+    <div className="min-h-screen flex flex-col bg-background text-foreground relative selection:bg-primary selection:text-white">
       <Navbar />
 
-      {/* Main Content Landmark */}
       <main className="flex-1 flex flex-col">
-        {/* 1. Hero Section with dynamic doctor profile */}
+        {/* 1. Hero Visual Stage & Asymmetric Intro */}
         <Hero doctor={doctor} />
 
-        {/* Continuous Announcement Ticker */}
+        {/* 2. Clinic Highlights Ticker */}
         <MarqueeStrip />
 
-        {/* 2. Key Treatments loaded dynamically from Supabase database */}
-        <Treatments treatments={treatments} />
-
-        {/* 3. About the Dentist & Clinic */}
+        {/* 3. About Clinic, Specialist & Teal Statement Card */}
         <Doctors doctor={doctor} />
 
-        {/* 4. Why Choose Us (4 clear clinical standards) */}
+        {/* 4. Clinical Philosophy Banner */}
+        <PhilosophyBanner />
+
+        {/* 5. Dynamic Treatments Grid (links to /treatments/[slug]) */}
+        <Treatments treatments={treatments} />
+
+        {/* 6. Clinic Environment & Diagnostics Carousel */}
+        <ClinicGallery />
+
+        {/* 7. 4-Column Clinical Standards */}
         <PatientExperience />
 
-        {/* 5. Frequently Asked Questions */}
+        {/* 8. FAQ Accordion + Dual Teal & Dark Animated Stat Cards */}
         <FAQSection />
 
-        {/* 6. Appointment & Contact (Unified with Timings & Location) */}
-        <AppointmentSection treatments={treatments} />
+        {/* 9. Sample Reviews (Demo) */}
+        <Testimonials />
+
+        {/* 10. Pre-Footer Dark Band & Quick Reservation Form */}
+        <Suspense
+          fallback={
+            <section
+              id="contact"
+              className="py-16 sm:py-20 lg:py-24 bg-[#171723] text-white"
+            >
+              <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="h-96 rounded-[14px] bg-[#1F1F2D] border border-[#34343F]" />
+              </div>
+            </section>
+          }
+        >
+          <AppointmentSection treatments={treatments} />
+        </Suspense>
       </main>
 
-      {/* 7. Footer */}
       <Footer />
 
-      {/* Floating WhatsApp Button with Pre-Chat Form */}
       <WhatsAppButton treatments={treatments} />
     </div>
   );

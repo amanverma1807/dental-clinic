@@ -2,83 +2,139 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, Award, CheckCircle2 } from "lucide-react";
 import { CLINIC_DOCTOR_CONFIG } from "./doctorAsset";
 import { DoctorProfile } from "@/lib/types";
 
-const CLINICAL_FOCUS = [
-  "Dental Implants",
-  "Painless Root Canals",
-  "Clear Aligners",
-  "Smile Makeovers",
+const CLINICAL_CREDENTIALS = [
+  {
+    title: "Dental Implants & Prosthodontics",
+    detail: "Biocompatible titanium restorations",
+  },
+  {
+    title: "Single-Sitting Painless Root Canals",
+    detail: "Computer-guided rotary endodontics",
+  },
+  {
+    title: "Invisible Clear Aligners",
+    detail: "Digital 3D intraoral scan workflow",
+  },
+  {
+    title: "Porcelain Veneers & Smile Design",
+    detail: "Conservative ceramic aesthetics",
+  },
 ];
 
 export default function Doctors({ doctor }: { doctor?: DoctorProfile }) {
   const doc = doctor || CLINIC_DOCTOR_CONFIG;
+  const shouldReduceMotion = useReducedMotion();
+
+  const scrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const el = document.getElementById("contact");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <section
       id="about"
-      className="py-14 sm:py-20 bg-background border-b border-border scroll-mt-24 sm:scroll-mt-28"
+      aria-labelledby="about-heading"
+      className="py-14 sm:py-20 lg:py-28 bg-[#F7F9FB] border-b border-[#E4E9ED] scroll-mt-24 overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="rounded-md bg-surface border border-border overflow-hidden shadow-soft">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-            {/* Clinic Operatory Suite Column */}
-            <div className="lg:col-span-5 relative h-72 sm:h-80 lg:h-[420px] w-full bg-primary">
+      <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          {/* Left 50%: 520x642 Portrait (14px radius) + Solid Clinical-Teal Accent Card (Ref: S6) */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className="lg:col-span-6"
+          >
+            <div className="relative w-full max-w-[520px] mx-auto lg:mx-0 aspect-[520/642] rounded-[14px] overflow-hidden bg-dark shadow-soft">
               <Image
-                src="/images/dental-suite.jpg"
-                alt="Modern dental operatory suite at Sai Dental Clinic with ergonomic chair and digital imaging unit"
+                src={doc.imageSrc}
+                alt={doc.altText || doc.name}
                 fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover object-center"
+                sizes="(max-width: 768px) 92vw, (max-width: 1024px) 520px, 520px"
+                className="object-cover object-top"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent pointer-events-none" />
 
-              <div className="absolute bottom-4 left-4 right-4 p-3 rounded-sm glass-surface-dark text-white text-xs flex items-center justify-between gap-2">
-                <span className="font-semibold text-white truncate">{doc.qualifications}</span>
-                <span className="text-secondary shrink-0">{doc.experience}</span>
+              {/* Solid Clinical-Teal Card (#0E7490 guarantees >= 5.3:1 contrast with white text) */}
+              <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:w-[62%] max-w-[330px] rounded-[14px] bg-[#0E7490] px-6 py-6 sm:px-8 sm:py-10 text-white shadow-soft">
+                <div className="font-display text-2xl sm:text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-white">
+                  {doc.name}
+                </div>
+                <div className="text-xs sm:text-sm text-cyan-50 mt-2 leading-snug">
+                  {doc.qualifications}
+                </div>
+                <div className="text-xs text-cyan-100 font-medium mt-2">
+                  {doc.experience}
+                </div>
               </div>
             </div>
+          </motion.div>
 
-            {/* Clinic & Doctor Bio Column */}
-            <div className="lg:col-span-7 p-6 sm:p-8 lg:p-12 space-y-5">
-              <span className="text-xs font-bold uppercase tracking-wider text-accent block">
-                About The Clinic &amp; Doctor
-              </span>
-
-              <h2 className="text-2xl sm:text-3xl font-normal text-primary font-display tracking-tight">
-                Led by {doc.name} &amp; Consultant Specialists
-              </h2>
-
-              <p className="text-sm sm:text-base text-foreground/85 leading-relaxed font-normal max-w-2xl">
-                {doc.bio ||
-                  "At Sai Dental Clinic, our philosophy centers on conservative dentistry, patient comfort, and strict European Class-B sterilization. From single-visit painless root canals to computer-guided dental implants, we provide honest diagnoses with zero unnecessary treatments."}
+          {/* Right 50%: Staggered Bio, Hairline Credential Rows & Pill CTA (Ref: S6) */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.35, delay: 0.06, ease: "easeOut" }}
+            className="lg:col-span-6 lg:pt-24 space-y-6"
+          >
+            <div>
+              <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-[#212122] font-normal mb-4">
+                Impeccable Quality, Gentle Care
               </p>
-
-              {/* Core Clinical Focus Tags */}
-              <div className="flex flex-wrap gap-2 pt-1">
-                {CLINICAL_FOCUS.map((item) => (
-                  <span
-                    key={item}
-                    className="px-3 py-1.5 rounded-sm bg-secondary text-primary text-xs font-semibold border border-border"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-
-              <div className="pt-2">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-sm bg-primary hover:bg-primary-hover text-primary-foreground text-sm font-semibold transition-colors"
-                >
-                  <span>Book Consultation With Doctor</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-              </div>
+              <h2
+                id="about-heading"
+                className="font-display text-[#212122] font-medium leading-[1.09] tracking-[-0.03em]"
+                style={{ fontSize: "clamp(2rem, 3.8vw, 3.5rem)" }}
+              >
+                Led by {doc.name}
+              </h2>
+              <p className="font-display text-lg sm:text-2xl font-medium text-[#55585E] mt-3">
+                {doc.roleLabel} &bull; Sai Dental Clinic
+              </p>
             </div>
-          </div>
+
+            <p className="text-base sm:text-[17px] text-[#55585E] leading-[1.65] max-w-xl">
+              {doc.bio ||
+                "At Sai Dental Clinic, our philosophy centers on conservative dentistry, patient comfort, and strict European Class-B sterilization. From single-visit painless root canals to computer-guided dental implants, we provide honest diagnoses with zero unnecessary treatments."}
+            </p>
+
+            {/* Hairline-Separated Clinical Focus Rows */}
+            <ul className="divide-y divide-[#E4E9ED] border-y border-[#E4E9ED]">
+              {CLINICAL_CREDENTIALS.map((item) => (
+                <li
+                  key={item.title}
+                  className="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5"
+                >
+                  <span className="inline-flex items-center gap-2.5 text-sm sm:text-base font-medium text-[#212122]">
+                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+                    <span>{item.title}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#55585E] pl-6 sm:pl-0">
+                    <Award className="w-3.5 h-3.5 text-primary/70 hidden sm:inline shrink-0" aria-hidden="true" />
+                    <span>{item.detail}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="pt-2">
+              <a
+                href="#contact"
+                onClick={scrollToContact}
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-10 py-4 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-sm font-medium transition-colors"
+              >
+                <span>Our Treatments</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

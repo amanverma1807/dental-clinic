@@ -1,11 +1,45 @@
 "use client";
 
-import React, { useState } from "react";
-import { AlertTriangle, ArrowRight, Check, MapPin, MessageCircle, Phone } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { motion, useReducedMotion } from "motion/react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  CalendarCheck,
+  CalendarClock,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 import { Treatment } from "@/lib/types";
 import { DEFAULT_TREATMENTS } from "@/lib/data";
 
-export default function AppointmentSection({ treatments }: { treatments?: Treatment[] }) {
+const OPD_SHIFTS = [
+  {
+    value: "Morning OPD (09:30 AM – 01:30 PM)",
+    shortLabel: "Morning",
+    timeRange: "09:30 AM – 01:30 PM",
+  },
+  {
+    value: "Evening OPD (05:00 PM – 08:30 PM)",
+    shortLabel: "Evening",
+    timeRange: "05:00 PM – 08:30 PM",
+  },
+  {
+    value: "Sunday Clinic (10:00 AM – 01:30 PM)",
+    shortLabel: "Sunday",
+    timeRange: "10:00 AM – 01:30 PM",
+  },
+];
+
+export default function AppointmentSection({
+  treatments,
+}: {
+  treatments?: Treatment[];
+}) {
+  const searchParams = useSearchParams();
+  const shouldReduceMotion = useReducedMotion();
   const treatmentOptions =
     treatments && treatments.length > 0 ? treatments : DEFAULT_TREATMENTS;
 
@@ -13,13 +47,30 @@ export default function AppointmentSection({ treatments }: { treatments?: Treatm
     name: "",
     phone: "",
     service: treatmentOptions[0]?.title || "Painless Root Canal",
-    preferredShift: "Morning OPD (09:30 AM – 01:30 PM)",
+    preferredShift: OPD_SHIFTS[0].value,
     preferredDate: "",
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+
+  const queryTreatment = searchParams.get("treatment");
+
+  useEffect(() => {
+    if (!queryTreatment) return;
+    const match = treatmentOptions.find(
+      (t) =>
+        t.title.toLowerCase() === queryTreatment.toLowerCase() ||
+        t.slug.toLowerCase() === queryTreatment.toLowerCase()
+    );
+    const resolved = match ? match.title : queryTreatment;
+    Promise.resolve().then(() => {
+      setFormData((prev) =>
+        prev.service === resolved ? prev : { ...prev, service: resolved }
+      );
+    });
+  }, [queryTreatment, treatmentOptions]);
 
   const todayIso = new Date().toISOString().split("T")[0];
 
@@ -81,81 +132,89 @@ export default function AppointmentSection({ treatments }: { treatments?: Treatm
   return (
     <section
       id="contact"
-      className="py-14 sm:py-20 bg-muted border-b border-border scroll-mt-24 sm:scroll-mt-28"
+      aria-labelledby="contact-heading"
+      className="py-16 sm:py-20 lg:py-24 bg-[#171723] text-white border-b border-[#34343F] scroll-mt-24 overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        {/* Section Header */}
+      <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-10 sm:mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-accent block mb-2">
+          <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-[#35B8C0] font-medium mb-3">
             Book Visit &amp; Location
-          </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-normal text-primary font-display tracking-tight">
-            Schedule your appointment or visit our clinic.
+          </p>
+          <h2
+            id="contact-heading"
+            className="font-display text-white font-medium leading-[1.09] tracking-[-0.03em]"
+            style={{ fontSize: "clamp(2rem, 3.8vw, 3.25rem)" }}
+          >
+            Dental Care for Your Family
           </h2>
+          <p className="mt-3 text-base text-[#CBC9CE] leading-relaxed">
+            Reserve a zero-wait consultation slot in Indiranagar, Bengaluru or call our reception desk directly.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Clinic Info, Timings & Direct Contact */}
-          <div className="lg:col-span-5 rounded-md bg-surface p-6 sm:p-8 border border-border shadow-soft space-y-6">
+          <div className="lg:col-span-5 rounded-[14px] bg-[#1F1F2D] p-6 sm:p-8 border border-[#34343F] space-y-6">
             <div>
-              <span className="text-xs font-bold text-primary uppercase tracking-wider block mb-1.5">
+              <span className="text-xs font-semibold text-[#35B8C0] uppercase tracking-wider block mb-2">
                 Clinic Address &amp; Access
               </span>
-              <p className="text-base font-semibold text-primary">
+              <p className="text-base font-semibold text-white">
                 Sai Dental Clinic &amp; Implant Centre
               </p>
-              <p className="text-sm text-muted-foreground mt-1">
+              <p className="text-sm text-[#CBC9CE] mt-1">
                 Ground Floor, 12th Main Road, Indiranagar, Bengaluru &ndash; 560038
               </p>
-              <p className="text-xs text-accent mt-1.5 font-medium">
+              <p className="text-xs text-[#35B8C0] mt-2 font-medium">
                 Landmark: Opposite Central Park, 150m from Metro Exit 2
               </p>
-              <p className="text-xs text-muted-foreground mt-1">
+              <p className="text-xs text-[#CBC9CE]/85 mt-1">
                 &bull; Ground-floor step-free access &bull; Dedicated parking
               </p>
               <a
                 href="https://maps.google.com/?q=12th+Main+Road,+Indiranagar,+Bengaluru+560038"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-primary hover:text-accent underline"
+                className="inline-flex items-center gap-1.5 min-h-[44px] mt-2 text-xs font-semibold text-white hover:text-[#35B8C0] underline transition-colors"
               >
-                <MapPin className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
+                <MapPin className="w-4 h-4 text-[#35B8C0]" aria-hidden="true" />
                 <span>Open in Google Maps</span>
               </a>
             </div>
 
-            <div className="pt-5 border-t border-border/70">
-              <span className="text-xs font-bold text-primary uppercase tracking-wider block mb-2">
-                OPD Consultation Timings
+            <div className="pt-5 border-t border-[#34343F]">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#35B8C0] uppercase tracking-wider mb-3">
+                <CalendarClock className="w-4 h-4" aria-hidden="true" />
+                <span>OPD Consultation Timings</span>
               </span>
-              <div className="space-y-1.5 text-xs sm:text-sm text-foreground">
+              <div className="space-y-2 text-xs sm:text-sm text-[#CBC9CE]">
                 <div className="flex justify-between gap-2">
-                  <span className="text-muted-foreground">Morning Shift:</span>
-                  <span className="font-semibold text-primary">
+                  <span>Morning Shift:</span>
+                  <span className="font-semibold text-white">
                     09:30 AM &ndash; 01:30 PM (Mon&ndash;Sat)
                   </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-muted-foreground">Evening Shift:</span>
-                  <span className="font-semibold text-primary">
+                  <span>Evening Shift:</span>
+                  <span className="font-semibold text-white">
                     05:00 PM &ndash; 08:30 PM (Mon&ndash;Sat)
                   </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-muted-foreground">Sunday Clinic:</span>
-                  <span className="font-semibold text-accent">
+                  <span>Sunday Clinic:</span>
+                  <span className="font-semibold text-[#35B8C0]">
                     10:00 AM &ndash; 01:30 PM
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-5 border-t border-border/70 flex flex-col sm:flex-row gap-3">
+            <div className="pt-5 border-t border-[#34343F] flex flex-col sm:flex-row gap-3">
               <a
                 href="tel:+919800000000"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-4 rounded-sm bg-secondary text-primary text-xs sm:text-sm font-semibold border border-border hover:bg-secondary/70 transition-colors"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-5 rounded-full bg-white text-[#171723] text-xs sm:text-sm font-semibold hover:bg-[#E4E9ED] transition-colors"
               >
-                <Phone className="w-4 h-4 text-accent" aria-hidden="true" />
+                <Phone className="w-4 h-4 text-[#6F51C7]" aria-hidden="true" />
                 <span>+91 98000 00000</span>
               </a>
 
@@ -163,32 +222,32 @@ export default function AppointmentSection({ treatments }: { treatments?: Treatm
                 href="https://wa.me/919800000000"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-4 rounded-sm bg-emerald-50 text-emerald-900 text-xs sm:text-sm font-semibold border border-emerald-200 hover:bg-emerald-100 transition-colors"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-5 rounded-full bg-[#171723] text-white text-xs sm:text-sm font-semibold border border-[#34343F] hover:border-[#35B8C0] transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-emerald-700" aria-hidden="true" />
+                <MessageCircle className="w-4 h-4 text-[#25D366]" aria-hidden="true" />
                 <span>WhatsApp Desk</span>
               </a>
             </div>
           </div>
 
-          {/* Right Column: Appointment Booking Form */}
+          {/* Right Column: Crisp White Appointment Booking Card */}
           <div
             id="appointment-booking"
-            className="lg:col-span-7 rounded-md bg-surface p-6 sm:p-8 border border-border shadow-soft"
+            className="lg:col-span-7 rounded-[14px] bg-surface text-[#212122] p-6 sm:p-8 shadow-elevated"
           >
             {submitted ? (
               <div className="space-y-4 text-center py-6" role="status" aria-live="polite">
                 <div className="w-12 h-12 rounded-full bg-secondary text-primary flex items-center justify-center mx-auto">
-                  <Check className="w-6 h-6 text-accent" aria-hidden="true" />
+                  <CalendarCheck className="w-6 h-6 text-primary" aria-hidden="true" />
                 </div>
 
                 <div className="space-y-1.5">
-                  <h3 className="text-xl font-normal text-primary font-display">
+                  <h3 className="text-xl font-medium text-[#212122] font-display">
                     Appointment Request Recorded
                   </h3>
-                  <p className="text-sm text-muted-foreground max-w-md mx-auto">
-                    Thank you, <strong className="text-primary">{formData.name || "Patient"}</strong>. Our reception desk will confirm your slot for{" "}
-                    <span className="font-semibold text-primary">{formData.service}</span>.
+                  <p className="text-sm text-[#55585E] max-w-md mx-auto">
+                    Thank you, <strong className="text-[#212122]">{formData.name || "Patient"}</strong>. Our reception desk will confirm your slot for{" "}
+                    <span className="font-semibold text-[#212122]">{formData.service}</span>.
                   </p>
                 </div>
 
@@ -197,7 +256,7 @@ export default function AppointmentSection({ treatments }: { treatments?: Treatm
                     href={whatsappDirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-sm bg-[#25D366] text-white text-sm font-semibold shadow-soft hover:bg-[#1eb353] transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#25D366] text-white text-sm font-semibold shadow-soft hover:bg-[#1eb353] transition-colors"
                   >
                     <span>Confirm via WhatsApp</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -205,24 +264,24 @@ export default function AppointmentSection({ treatments }: { treatments?: Treatm
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-sm bg-background text-primary border border-border text-sm font-semibold hover:bg-muted transition-colors cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full bg-[#F7F9FB] text-[#212122] border border-border text-sm font-semibold hover:bg-muted transition-colors cursor-pointer"
                   >
                     Edit Details
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-                <div className="flex items-center justify-between border-b border-border/60 pb-3">
-                  <span className="text-xs font-bold text-primary uppercase tracking-wider">
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                <div className="flex items-center justify-between border-b border-border pb-3">
+                  <span className="text-xs font-bold text-[#212122] uppercase tracking-wider">
                     Quick Reservation Form
                   </span>
-                  <span className="text-xs text-muted-foreground">Zero Waiting Slots</span>
+                  <span className="text-xs text-[#55585E]">Zero Waiting Slots</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="name-input" className="text-xs font-bold text-primary block">
+                    <label htmlFor="name-input" className="text-xs font-semibold text-[#212122] block">
                       Patient Name *
                     </label>
                     <input
@@ -232,12 +291,12 @@ export default function AppointmentSection({ treatments }: { treatments?: Treatm
                       placeholder="e.g. Ramesh Kumar"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full min-h-[44px] px-3.5 py-2 rounded-sm border border-border bg-surface text-sm text-foreground focus:border-accent outline-none"
+                      className="w-full min-h-[44px] px-3.5 py-2 rounded-sm border border-border bg-surface text-sm text-[#212122] focus:border-primary outline-none"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="phone-input" className="text-xs font-bold text-primary block">
+                    <label htmlFor="phone-input" className="text-xs font-semibold text-[#212122] block">
                       Phone Number *
                     </label>
                     <input
@@ -247,62 +306,38 @@ export default function AppointmentSection({ treatments }: { treatments?: Treatm
                       placeholder="+91 98000 00000"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full min-h-[44px] px-3.5 py-2 rounded-sm border border-border bg-surface text-sm text-foreground focus:border-accent outline-none"
+                      className="w-full min-h-[44px] px-3.5 py-2 rounded-sm border border-border bg-surface text-sm text-[#212122] focus:border-primary outline-none"
                     />
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-xs text-[#55585E]">
                       Used only by reception to confirm your slot.
                     </p>
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
-                  <label htmlFor="treatment-input" className="text-xs font-bold text-primary block">
-                    Treatment Needed *
-                  </label>
-                  <select
-                    id="treatment-input"
-                    value={formData.service}
-                    onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-sm border border-border bg-surface text-sm text-foreground focus:border-accent outline-none"
-                  >
-                    {treatmentOptions.map((item) => (
-                      <option key={item.id || item.slug} value={item.title}>
-                        {item.title}
-                      </option>
-                    ))}
-                    <option value="General Checkup & Consultation">
-                      General Checkup &amp; Consultation
-                    </option>
-                  </select>
-                </div>
-
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="shift-input" className="text-xs font-bold text-primary block">
-                      Preferred OPD Shift
+                    <label htmlFor="treatment-input" className="text-xs font-semibold text-[#212122] block">
+                      Treatment Needed *
                     </label>
                     <select
-                      id="shift-input"
-                      value={formData.preferredShift}
-                      onChange={(e) =>
-                        setFormData({ ...formData, preferredShift: e.target.value })
-                      }
-                      className="w-full min-h-[44px] px-3.5 py-2 rounded-sm border border-border bg-surface text-sm text-foreground focus:border-accent outline-none"
+                      id="treatment-input"
+                      value={formData.service}
+                      onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                      className="w-full min-h-[44px] px-3.5 py-2 rounded-sm border border-border bg-surface text-sm text-[#212122] focus:border-primary outline-none"
                     >
-                      <option value="Morning OPD (09:30 AM – 01:30 PM)">
-                        Morning Shift (09:30 AM &ndash; 01:30 PM)
-                      </option>
-                      <option value="Evening OPD (05:00 PM – 08:30 PM)">
-                        Evening Shift (05:00 PM &ndash; 08:30 PM)
-                      </option>
-                      <option value="Sunday Clinic (10:00 AM – 01:30 PM)">
-                        Sunday Morning (10:00 AM &ndash; 01:30 PM)
+                      {treatmentOptions.map((item) => (
+                        <option key={item.id || item.slug} value={item.title}>
+                          {item.title}
+                        </option>
+                      ))}
+                      <option value="General Checkup & Consultation">
+                        General Checkup &amp; Consultation
                       </option>
                     </select>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="date-input" className="text-xs font-bold text-primary block">
+                    <label htmlFor="date-input" className="text-xs font-semibold text-[#212122] block">
                       Preferred Date
                     </label>
                     <input
@@ -313,8 +348,62 @@ export default function AppointmentSection({ treatments }: { treatments?: Treatm
                       onChange={(e) =>
                         setFormData({ ...formData, preferredDate: e.target.value })
                       }
-                      className="w-full min-h-[44px] px-3.5 py-2 rounded-sm border border-border bg-surface text-sm text-foreground focus:border-accent outline-none"
+                      className="w-full min-h-[44px] px-3.5 py-2 rounded-sm border border-border bg-surface text-sm text-[#212122] focus:border-primary outline-none"
                     />
+                  </div>
+                </div>
+
+                {/* 1-Tap layoutId OPD Shift Selector */}
+                <div className="space-y-2">
+                  <span className="text-xs font-semibold text-[#212122] block">
+                    Preferred OPD Shift
+                  </span>
+                  <div
+                    role="group"
+                    aria-label="Preferred OPD Shift"
+                    className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-[12px] bg-[#F7F9FB] border border-border"
+                  >
+                    {OPD_SHIFTS.map((shift) => {
+                      const isSelected = formData.preferredShift === shift.value;
+                      return (
+                        <button
+                          key={shift.value}
+                          type="button"
+                          onClick={() =>
+                            setFormData({ ...formData, preferredShift: shift.value })
+                          }
+                          aria-pressed={isSelected}
+                          className={`relative min-h-[48px] px-3 py-2 rounded-[8px] text-left transition-colors cursor-pointer ${
+                            isSelected
+                              ? "text-white"
+                              : "text-[#212122] hover:bg-white/70"
+                          }`}
+                        >
+                          {isSelected && (
+                            <motion.span
+                              layoutId="opdShiftPill"
+                              transition={
+                                shouldReduceMotion
+                                  ? { duration: 0 }
+                                  : { type: "spring", stiffness: 420, damping: 34 }
+                              }
+                              className="absolute inset-0 rounded-[8px] bg-primary"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span className="relative z-10 block text-xs font-semibold">
+                            {shift.shortLabel}
+                          </span>
+                          <span
+                            className={`relative z-10 block text-[11px] ${
+                              isSelected ? "text-indigo-100" : "text-[#55585E]"
+                            }`}
+                          >
+                            {shift.timeRange}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -331,7 +420,7 @@ export default function AppointmentSection({ treatments }: { treatments?: Treatm
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-sm bg-primary hover:bg-primary-hover disabled:bg-slate-400 text-primary-foreground text-sm font-semibold shadow-soft transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-8 py-3.5 rounded-full bg-primary hover:bg-primary-hover disabled:bg-slate-400 text-white text-sm sm:text-base font-medium shadow-soft transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <span className="flex items-center gap-2">
