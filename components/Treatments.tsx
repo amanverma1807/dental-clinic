@@ -13,6 +13,7 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Treatment } from "@/lib/types";
 import { DEFAULT_TREATMENTS } from "@/lib/data";
 
@@ -154,42 +155,47 @@ export default function Treatments({ treatments }: { treatments?: Treatment[] })
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
           {filteredItems.map((item, idx) => (
             <BlurFade
-              key={item.id || item.slug || idx}
+              key={`${activeCategory}-${item.id || item.slug || idx}`}
               delay={Math.min(idx * 0.05, 0.25)}
               yOffset={12}
               className="h-full"
             >
-              <article className="treatment-card h-full p-6 sm:p-7 rounded-[14px] bg-[#F7F9FB] border border-border flex flex-col justify-between shadow-card">
-                <div>
-                  <div className="treatment-card-icon w-11 h-11 rounded-[10px] bg-surface border border-border flex items-center justify-center mb-5">
-                    {renderTreatmentIcon(item.icon_name, item.title)}
+              <article className="treatment-card h-full rounded-[14px] bg-[#F7F9FB] border border-border overflow-hidden shadow-card">
+                <SpotlightCard
+                  spotlightColor="rgba(111, 81, 199, 0.085)"
+                  className="h-full p-6 sm:p-7"
+                >
+                  <div>
+                    <div className="treatment-card-icon w-11 h-11 rounded-[10px] bg-surface border border-border flex items-center justify-center mb-5">
+                      {renderTreatmentIcon(item.icon_name, item.title)}
+                    </div>
+
+                    <h3 className="font-display text-xl sm:text-2xl font-medium text-[#212122] tracking-tight">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm sm:text-[15px] text-[#55585E] leading-relaxed">
+                      {item.benefit || item.description}
+                    </p>
                   </div>
 
-                  <h3 className="font-display text-xl sm:text-2xl font-medium text-[#212122] tracking-tight">
-                    {item.title}
-                  </h3>
+                  <div className="mt-6 pt-4 border-t border-border flex items-center justify-between gap-3">
+                    <Link
+                      href={`/treatments/${item.slug}`}
+                      className="inline-flex items-center gap-1.5 min-h-[44px] px-1 rounded-sm text-sm font-medium text-[#55585E] hover:text-primary underline-offset-4 hover:underline transition-colors"
+                    >
+                      <span>Learn more</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
 
-                  <p className="mt-3 text-sm sm:text-[15px] text-[#55585E] leading-relaxed">
-                    {item.benefit || item.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-border flex items-center justify-between gap-3">
-                  <Link
-                    href={`/treatments/${item.slug}`}
-                    className="inline-flex items-center gap-1.5 min-h-[44px] px-1 rounded-sm text-sm font-medium text-[#55585E] hover:text-primary underline-offset-4 hover:underline transition-colors"
-                  >
-                    <span>Learn more</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
-
-                  <Link
-                    href={`/?treatment=${encodeURIComponent(item.title)}#contact`}
-                    className="btn-pill inline-flex items-center justify-center min-h-[44px] px-6 py-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs sm:text-sm font-medium"
-                  >
-                    Book
-                  </Link>
-                </div>
+                    <Link
+                      href={`/?treatment=${encodeURIComponent(item.title)}#contact`}
+                      className="btn-pill inline-flex items-center justify-center min-h-[44px] px-6 py-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs sm:text-sm font-medium"
+                    >
+                      Book
+                    </Link>
+                  </div>
+                </SpotlightCard>
               </article>
             </BlurFade>
           ))}

@@ -13,6 +13,7 @@ import {
   Phone,
 } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Treatment } from "@/lib/types";
 import { DEFAULT_TREATMENTS } from "@/lib/data";
 
@@ -170,7 +171,12 @@ export default function AppointmentSection({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Clinic Info, Timings & Direct Contact */}
-          <div className="lg:col-span-5 rounded-[14px] bg-[#1F1F2D] p-6 sm:p-8 border border-[#34343F] space-y-6">
+          <div className="lg:col-span-5 rounded-[14px] bg-[#1F1F2D] border border-[#34343F] overflow-hidden">
+            <SpotlightCard
+              spotlightColor="rgba(53, 184, 192, 0.14)"
+              className="p-6 sm:p-8"
+            >
+              <div className="space-y-6">
             <div>
               <span className="text-xs font-semibold text-[#35B8C0] uppercase tracking-wider block mb-2">
                 Clinic Address &amp; Access
@@ -244,6 +250,8 @@ export default function AppointmentSection({
                 <span>WhatsApp Desk</span>
               </a>
             </div>
+              </div>
+            </SpotlightCard>
           </div>
 
           {/* Right Column: Crisp White Appointment Booking Card */}

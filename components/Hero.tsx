@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, Phone } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
+import { Magnet } from "@/components/ui/magnet";
 import { CLINIC_DOCTOR_CONFIG } from "./doctorAsset";
 import { DoctorProfile } from "@/lib/types";
 
@@ -94,17 +95,24 @@ export default function Hero({ doctor }: { doctor?: DoctorProfile }) {
               transition={{ duration: 0.32, delay: 0.24, ease: "easeOut" }}
               className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 max-w-sm sm:max-w-none mx-auto"
             >
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollTo("contact");
-                }}
-                className="btn-pill inline-flex items-center justify-center gap-2 min-h-[48px] px-8 sm:px-10 py-3.5 rounded-full bg-primary hover:bg-primary-hover text-white text-sm sm:text-base font-medium shadow-soft cursor-pointer"
+              <Magnet
+                padding={36}
+                magnetStrength={11}
+                wrapperClassName="w-full sm:w-auto"
+                innerClassName="w-full sm:w-auto"
               >
-                <span>Book Appointment</span>
-                <ArrowRight className="w-4 h-4 btn-arrow" aria-hidden="true" />
-              </a>
+                <a
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollTo("contact");
+                  }}
+                  className="btn-pill w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-8 sm:px-10 py-3.5 rounded-full bg-primary hover:bg-primary-hover text-white text-sm sm:text-base font-medium shadow-soft cursor-pointer"
+                >
+                  <span>Book Appointment</span>
+                  <ArrowRight className="w-4 h-4 btn-arrow" aria-hidden="true" />
+                </a>
+              </Magnet>
 
               <a
                 href="tel:+919800000000"

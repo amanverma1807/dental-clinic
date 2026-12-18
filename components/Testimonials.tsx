@@ -3,6 +3,7 @@
 import React from "react";
 import { Quote } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 
 const SAMPLE_REVIEWS = [
   {
@@ -58,23 +59,28 @@ export default function Testimonials() {
               delay={idx * 0.06}
               className="h-full"
             >
-              <blockquote className="h-full p-6 sm:p-7 rounded-[14px] bg-surface border border-border shadow-card flex flex-col justify-between gap-5">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-                      {item.treatment}
-                    </span>
-                    <Quote className="w-4 h-4 text-primary/60 shrink-0" aria-hidden="true" />
+              <blockquote className="h-full rounded-[14px] bg-surface border border-border shadow-card overflow-hidden transition-colors duration-200 hover:border-accent/40">
+                <SpotlightCard
+                  spotlightColor="rgba(14, 116, 144, 0.08)"
+                  className="h-full p-6 sm:p-7 gap-5"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-accent">
+                        {item.treatment}
+                      </span>
+                      <Quote className="w-4 h-4 text-primary/60 shrink-0" aria-hidden="true" />
+                    </div>
+
+                    <p className="text-sm sm:text-base text-[#212122] leading-relaxed">
+                      &ldquo;{item.quote}&rdquo;
+                    </p>
                   </div>
 
-                  <p className="text-sm sm:text-base text-[#212122] leading-relaxed">
-                    &ldquo;{item.quote}&rdquo;
-                  </p>
-                </div>
-
-                <footer className="pt-4 border-t border-border text-xs font-medium text-[#55585E]">
-                  {item.author}
-                </footer>
+                  <footer className="pt-4 border-t border-border text-xs font-medium text-[#55585E]">
+                    {item.author}
+                  </footer>
+                </SpotlightCard>
               </blockquote>
             </BlurFade>
           ))}

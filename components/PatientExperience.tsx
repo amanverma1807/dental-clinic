@@ -1,8 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CalendarClock, HeartPulse, ScanLine, ShieldCheck } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const REASONS = [
   {
@@ -28,6 +33,35 @@ const REASONS = [
 ];
 
 export default function PatientExperience() {
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const cards = grid.querySelectorAll(".standards-card");
+      if (cards.length > 0) {
+        gsap.from(cards, {
+          opacity: 0,
+          y: 14,
+          duration: 0.36,
+          stagger: 0.08,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: grid,
+            start: "top 86%",
+            once: true,
+          },
+        });
+      }
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
     <section
       id="standards"
@@ -48,18 +82,23 @@ export default function PatientExperience() {
           </h2>
         </BlurFade>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-          {REASONS.map((item, idx) => {
+        <div
+          ref={gridRef}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6"
+        >
+          {REASONS.map((item) => {
             const Icon = item.icon;
             return (
-              <BlurFade
+              <div
                 key={item.title}
-                delay={idx * 0.06}
-                className="h-full"
+                className="standards-card treatment-card h-full rounded-[14px] bg-surface border border-border overflow-hidden shadow-card"
               >
-                <div className="h-full p-6 rounded-[14px] bg-surface border border-border flex flex-col justify-between shadow-card">
+                <SpotlightCard
+                  spotlightColor="rgba(14, 116, 144, 0.08)"
+                  className="h-full p-6"
+                >
                   <div>
-                    <div className="w-11 h-11 rounded-[10px] bg-secondary text-primary flex items-center justify-center mb-5">
+                    <div className="treatment-card-icon w-11 h-11 rounded-[10px] bg-secondary text-primary flex items-center justify-center mb-5 border border-transparent">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <h3 className="text-lg font-medium text-[#212122] font-display">
@@ -69,8 +108,8 @@ export default function PatientExperience() {
                       {item.desc}
                     </p>
                   </div>
-                </div>
-              </BlurFade>
+                </SpotlightCard>
+              </div>
             );
           })}
         </div>

@@ -6,6 +6,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Keyboard, Navigation, Pagination } from "swiper/modules";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
+import { Magnet } from "@/components/ui/magnet";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -65,20 +66,24 @@ export default function ClinicGallery() {
           </BlurFade>
 
           <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
-              aria-label="Previous clinic photo"
-              className="gallery-prev btn-pill inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#171723] hover:bg-primary text-white cursor-pointer"
-            >
-              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next clinic photo"
-              className="gallery-next btn-pill inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#171723] hover:bg-primary text-white cursor-pointer"
-            >
-              <ChevronRight className="w-5 h-5" aria-hidden="true" />
-            </button>
+            <Magnet padding={24} magnetStrength={8}>
+              <button
+                type="button"
+                aria-label="Previous clinic photo"
+                className="gallery-prev btn-pill inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#171723] hover:bg-primary text-white cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </Magnet>
+            <Magnet padding={24} magnetStrength={8}>
+              <button
+                type="button"
+                aria-label="Next clinic photo"
+                className="gallery-next btn-pill inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#171723] hover:bg-primary text-white cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </Magnet>
           </div>
         </div>
 
