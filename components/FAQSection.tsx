@@ -77,15 +77,15 @@ export default function FAQSection() {
             </Accordion>
           </div>
 
-          {/* Right 50%: Diagnostic Visual + Dual Teal & Dark Spring-Physics NumberTicker Cards */}
+          {/* Right 50%: Consultation Visual + Dual Teal & Dark Stat Cards */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-[#171723] shadow-soft">
+            <div className="hover-zoom-group relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-muted shadow-soft border border-border">
               <Image
-                src="/images/jaw_x_ray.jpeg"
-                alt="Digital jaw radiograph used for clear chairside treatment walkthroughs"
+                src="/images/faq-consultation.jpg"
+                alt="Dentist explaining a digital 3D tooth scan to a relaxed patient in consultation"
                 fill
                 sizes="(max-width: 1024px) 100vw, 48vw"
-                className="object-contain p-4"
+                className="object-cover object-center hover-zoom-img"
               />
             </div>
 

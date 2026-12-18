@@ -10,6 +10,9 @@ const MARQUEE_ITEMS = [
   "Digital 4K Diagnostics",
 ];
 
+// Repeat 4x per half so even ultra-wide viewports remain 100% filled with zero gaps
+const MARQUEE_REPEATS = [0, 1, 2, 3];
+
 export default function MarqueeStrip({ className = "" }: MarqueeStripProps) {
   return (
     <aside
@@ -27,21 +30,31 @@ export default function MarqueeStrip({ className = "" }: MarqueeStripProps) {
 
       <div className="marquee-track-auto items-center text-xs sm:text-sm font-medium">
         <div className="flex items-center shrink-0">
-          {MARQUEE_ITEMS.map((item) => (
-            <span key={`seq1-${item}`} className="inline-flex items-center gap-3 mx-5 sm:mx-7">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
-              <span className="text-[#212122] whitespace-nowrap">{item}</span>
-            </span>
-          ))}
+          {MARQUEE_REPEATS.map((rep) =>
+            MARQUEE_ITEMS.map((item) => (
+              <span
+                key={`seq1-${rep}-${item}`}
+                className="inline-flex items-center gap-3 mx-5 sm:mx-7"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
+                <span className="text-[#212122] whitespace-nowrap">{item}</span>
+              </span>
+            ))
+          )}
         </div>
 
         <div className="flex items-center shrink-0" aria-hidden="true">
-          {MARQUEE_ITEMS.map((item) => (
-            <span key={`seq2-${item}`} className="inline-flex items-center gap-3 mx-5 sm:mx-7">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-              <span className="text-[#212122] whitespace-nowrap">{item}</span>
-            </span>
-          ))}
+          {MARQUEE_REPEATS.map((rep) =>
+            MARQUEE_ITEMS.map((item) => (
+              <span
+                key={`seq2-${rep}-${item}`}
+                className="inline-flex items-center gap-3 mx-5 sm:mx-7"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                <span className="text-[#212122] whitespace-nowrap">{item}</span>
+              </span>
+            ))
+          )}
         </div>
       </div>
     </aside>

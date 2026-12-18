@@ -1,16 +1,15 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
+import type { Swiper as SwiperInstance } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { A11y, Keyboard, Navigation, Pagination } from "swiper/modules";
+import { A11y, Keyboard } from "swiper/modules";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { Magnet } from "@/components/ui/magnet";
 
 import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 
 const GALLERY_SLIDES = [
   {
@@ -51,7 +50,12 @@ const GALLERY_SLIDES = [
   },
 ];
 
+const LOOP_SLIDES = [...GALLERY_SLIDES, ...GALLERY_SLIDES];
+
 export default function ClinicGallery() {
+  const swiperRef = useRef<SwiperInstance | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
   return (
     <section
       id="gallery"
@@ -79,7 +83,8 @@ export default function ClinicGallery() {
               <button
                 type="button"
                 aria-label="Previous clinic photo"
-                className="gallery-prev btn-pill inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#171723] hover:bg-primary text-white cursor-pointer"
+                onClick={() => swiperRef.current?.slidePrev()}
+                className="btn-pill inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#171723] hover:bg-primary text-white cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -88,7 +93,8 @@ export default function ClinicGallery() {
               <button
                 type="button"
                 aria-label="Next clinic photo"
-                className="gallery-next btn-pill inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#171723] hover:bg-primary text-white cursor-pointer"
+                onClick={() => swiperRef.current?.slideNext()}
+                className="btn-pill inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#171723] hover:bg-primary text-white cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -98,27 +104,26 @@ export default function ClinicGallery() {
 
         {/* Swiper Carousel (Ref: S10) */}
         <Swiper
-          modules={[Navigation, Pagination, Keyboard, A11y]}
+          modules={[Keyboard, A11y]}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+          }}
+          onSlideChange={(swiper) => {
+            setActiveIndex(swiper.realIndex % GALLERY_SLIDES.length);
+          }}
+          loop
           spaceBetween={24}
           slidesPerView={1.12}
-          speed={500}
+          speed={420}
           keyboard={{ enabled: true }}
-          navigation={{
-            prevEl: ".gallery-prev",
-            nextEl: ".gallery-next",
-          }}
-          pagination={{
-            el: ".gallery-pagination",
-            clickable: true,
-          }}
           breakpoints={{
             640: { slidesPerView: 2, spaceBetween: 24 },
             1024: { slidesPerView: 3, spaceBetween: 28 },
           }}
           className="!pb-2"
         >
-          {GALLERY_SLIDES.map((slide) => (
-            <SwiperSlide key={slide.label} className="h-auto">
+          {LOOP_SLIDES.map((slide, idx) => (
+            <SwiperSlide key={`${slide.label}-${idx}`} className="h-auto">
               <article className="hover-zoom-group h-full rounded-[14px] bg-surface border border-border overflow-hidden shadow-card flex flex-col">
                 <div
                   className={`relative aspect-[4/3] w-full overflow-hidden ${
@@ -148,7 +153,34 @@ export default function ClinicGallery() {
           ))}
         </Swiper>
 
-        <div className="gallery-pagination mt-6 flex items-center justify-center gap-2 [&_.swiper-pagination-bullet]:w-2.5 [&_.swiper-pagination-bullet]:h-2.5 [&_.swiper-pagination-bullet]:rounded-full [&_.swiper-pagination-bullet]:bg-[#CBD5E1] [&_.swiper-pagination-bullet-active]:bg-[#6F51C7] [&_.swiper-pagination-bullet]:cursor-pointer" />
+        <div
+          className="mt-6 flex items-center justify-center gap-2"
+          role="tablist"
+          aria-label="Choose clinic gallery slide"
+        >
+          {GALLERY_SLIDES.map((slide, idx) => {
+            const isCurrent = activeIndex === idx;
+            return (
+              <button
+                key={slide.label}
+                type="button"
+                role="tab"
+                aria-selected={isCurrent}
+                aria-label={`View ${slide.label}`}
+                onClick={() => swiperRef.current?.slideToLoop(idx)}
+                className="p-2 -m-1.5 cursor-pointer group"
+              >
+                <span
+                  className={`block h-2.5 rounded-full transition-all duration-200 ${
+                    isCurrent
+                      ? "w-6 bg-[#6F51C7]"
+                      : "w-2.5 bg-[#CBD5E1] group-hover:bg-[#9B9DA0]"
+                  }`}
+                />
+              </button>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

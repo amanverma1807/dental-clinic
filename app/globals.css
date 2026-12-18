@@ -244,7 +244,7 @@ body {
 .marquee-track-auto {
   display: flex;
   width: max-content;
-  animation: continuousMarquee 24s linear infinite;
+  animation: continuousMarquee 38s linear infinite;
   will-change: transform;
 }
 
