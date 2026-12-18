@@ -14,31 +14,40 @@ import "swiper/css/pagination";
 
 const GALLERY_SLIDES = [
   {
+    src: "/images/clinic-lounge.jpg",
+    alt: "Calm architectural reception lounge with warm oak accents and indoor greenery",
+    label: "Reception & Lounge",
+    caption:
+      "Serene daylight waiting area and reception desk designed to ease pre-visit anxiety.",
+    darkBg: false,
+    imgClass: "object-cover object-center",
+  },
+  {
     src: "/images/dental-suite.jpg",
-    alt: "Modern glass-walled operatory suite and lounge at Sai Dental Clinic",
-    label: "Operatory & Lounge",
+    alt: "Modern daylight dental operatory suite overlooking greenery in Indiranagar",
+    label: "Operatory Suite",
     caption:
-      "Calm daylight waiting lounge and enclosed glass operatory suite designed for privacy.",
+      "Acoustic glass-walled clinical bay combining natural daylight with ergonomic treatment chairs.",
     darkBg: false,
-    imgClass: "object-cover object-[60%_45%]",
+    imgClass: "object-cover object-center",
   },
   {
-    src: "/images/jaw_x_ray.jpeg",
-    alt: "Digital panoramic jaw radiograph displayed chairside for transparent diagnosis",
-    label: "Digital Diagnostics",
+    src: "/images/clinic-diagnostics.jpg",
+    alt: "Wireless 3D intraoral dental scanner and chairside diagnostic monitor",
+    label: "3D Digital Diagnostics",
     caption:
-      "Low-radiation panoramic imaging reviewed live with you before finalizing any plan.",
-    darkBg: true,
-    imgClass: "object-contain p-4",
+      "Instant digital impressions and high-definition tooth arch scans reviewed live chairside.",
+    darkBg: false,
+    imgClass: "object-cover object-center",
   },
   {
-    src: "/images/dentist-doctor.jpg",
-    alt: "Specialist dental consultation at Sai Dental Clinic (Demo Placeholder)",
-    label: "Specialist Consultation",
+    src: "/images/clinic-sterilization.jpg",
+    alt: "Glass-enclosed European Class-B autoclave sterilization bay with sealed instrument pouches",
+    label: "Class-B Sterilization",
     caption:
-      "One-on-one evaluation and written fee transparency with no unnecessary procedures.",
+      "Dedicated visible sterilization suite where vacuum-autoclaved pouches are prepped for every visit.",
     darkBg: false,
-    imgClass: "object-cover object-top",
+    imgClass: "object-cover object-center",
   },
 ];
 

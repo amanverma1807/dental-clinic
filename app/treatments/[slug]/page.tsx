@@ -183,7 +183,7 @@ export default async function TreatmentDetailPage({ params }: TreatmentPageProps
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover object-[60%_45%]"
+                    className="object-cover object-center"
                   />
                 </div>
               </div>
