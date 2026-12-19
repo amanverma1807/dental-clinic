@@ -92,31 +92,28 @@ export default function Treatments({ treatments }: { treatments?: Treatment[] })
     <section
       id="treatments"
       aria-labelledby="treatments-heading"
-      className="py-14 sm:py-20 lg:py-24 bg-surface border-b border-border scroll-mt-24 overflow-x-clip"
+      className="py-16 sm:py-22 lg:py-28 bg-surface scroll-mt-24 overflow-x-clip"
     >
       <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header + Single-Row layoutId Filter Bar */}
+        {/* Section Header + Filter Bar */}
         <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 lg:gap-8 mb-10 sm:mb-14">
           <BlurFade yOffset={12} className="max-w-xl">
-            <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-primary font-medium mb-3">
-              Our Treatments
-            </p>
             <h2
               id="treatments-heading"
-              className="font-display text-[#212122] font-medium leading-[1.1] tracking-[-0.03em]"
-              style={{ fontSize: "clamp(1.85rem, 3.6vw, 3.25rem)" }}
+              className="font-display text-[#212122] font-medium leading-[1.08] tracking-[-0.03em]"
+              style={{ fontSize: "clamp(1.9rem, 3.5vw, 3.1rem)" }}
             >
-              Comprehensive dental care, gently delivered.
+              Treatments
             </h2>
-            <p className="mt-4 text-base sm:text-[17px] text-[#55585E] leading-relaxed">
-              Select any treatment to review clinical steps, typical duration, and patient FAQs before booking.
+            <p className="mt-3 text-base text-[#45484E] leading-relaxed">
+              Review clinical steps, visit duration, and common questions before booking.
             </p>
           </BlurFade>
 
           <div
             role="group"
             aria-label="Filter treatments by category"
-            className="grid grid-cols-2 sm:inline-flex sm:flex-nowrap items-center gap-1.5 p-1.5 rounded-[16px] sm:rounded-full bg-[#F7F9FB] border border-border w-full sm:w-fit shrink-0"
+            className="grid grid-cols-2 sm:inline-flex sm:flex-nowrap items-center gap-1 p-1.5 rounded-[16px] sm:rounded-full bg-[#F1F4F7] w-full sm:w-fit shrink-0"
           >
             {FILTER_TABS.map((tab) => {
               const isSelected = activeCategory === tab.id;
@@ -160,37 +157,37 @@ export default function Treatments({ treatments }: { treatments?: Treatment[] })
               yOffset={12}
               className="h-full"
             >
-              <article className="treatment-card h-full rounded-[14px] bg-[#F7F9FB] border border-border overflow-hidden shadow-card">
+              <article className="treatment-card h-full rounded-[14px] bg-[#F7F9FB] overflow-hidden">
                 <SpotlightCard
-                  spotlightColor="rgba(111, 81, 199, 0.085)"
+                  spotlightColor="rgba(111, 81, 199, 0.08)"
                   className="h-full p-6 sm:p-7"
                 >
                   <div>
-                    <div className="treatment-card-icon w-11 h-11 rounded-[10px] bg-surface border border-border flex items-center justify-center mb-5">
+                    <div className="treatment-card-icon w-10 h-10 rounded-[10px] bg-surface flex items-center justify-center mb-5">
                       {renderTreatmentIcon(item.icon_name, item.title)}
                     </div>
 
-                    <h3 className="font-display text-xl sm:text-2xl font-medium text-[#212122] tracking-tight">
+                    <h3 className="font-display text-xl sm:text-[22px] font-medium text-[#212122] tracking-tight">
                       {item.title}
                     </h3>
 
-                    <p className="mt-3 text-sm sm:text-[15px] text-[#55585E] leading-relaxed">
+                    <p className="mt-3 text-[15px] sm:text-base text-[#45484E] leading-relaxed">
                       {item.benefit || item.description}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-border flex items-center justify-between gap-3">
+                  <div className="mt-7 flex items-center justify-between gap-3">
                     <Link
                       href={`/treatments/${item.slug}`}
-                      className="inline-flex items-center gap-1.5 min-h-[44px] px-1 rounded-sm text-sm font-medium text-[#55585E] hover:text-primary underline-offset-4 hover:underline transition-colors"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] px-1 rounded-sm text-sm font-medium text-[#45484E] hover:text-primary underline-offset-4 hover:underline transition-colors"
                     >
-                      <span>Learn more</span>
+                      <span>See procedure</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </Link>
 
                     <Link
                       href={`/?treatment=${encodeURIComponent(item.title)}#contact`}
-                      className="btn-pill inline-flex items-center justify-center min-h-[44px] px-6 py-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-xs sm:text-sm font-medium"
+                      className="btn-pill inline-flex items-center justify-center min-h-[44px] px-6 py-2 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-sm font-medium"
                     >
                       Book
                     </Link>

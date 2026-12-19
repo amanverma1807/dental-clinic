@@ -5,7 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Award, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { Magnet } from "@/components/ui/magnet";
 import { CLINIC_DOCTOR_CONFIG } from "./doctorAsset";
@@ -121,7 +121,7 @@ export default function Doctors({ doctor }: { doctor?: DoctorProfile }) {
       ref={sectionRef}
       id="about"
       aria-labelledby="about-heading"
-      className="py-14 sm:py-20 lg:py-28 bg-[#F7F9FB] border-b border-[#E4E9ED] scroll-mt-24 overflow-x-clip"
+      className="py-16 sm:py-22 lg:py-28 bg-[#F7F9FB] scroll-mt-24 overflow-x-clip"
     >
       <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
@@ -135,7 +135,7 @@ export default function Doctors({ doctor }: { doctor?: DoctorProfile }) {
           >
             <div
               ref={portraitWrapRef}
-              className="hover-zoom-group relative w-full max-w-[520px] mx-auto lg:mx-0 aspect-[520/642] rounded-[14px] overflow-hidden bg-dark shadow-soft"
+              className="hover-zoom-group relative w-full max-w-[520px] mx-auto lg:mx-0 aspect-[520/642] rounded-[14px] overflow-hidden bg-dark"
             >
               <Image
                 src={
@@ -152,15 +152,12 @@ export default function Doctors({ doctor }: { doctor?: DoctorProfile }) {
               {/* Solid Clinical-Teal Card (#0E7490 guarantees >= 5.3:1 contrast with white text) */}
               <div
                 ref={badgeRef}
-                className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-auto sm:w-[62%] max-w-[330px] rounded-[14px] bg-[#0E7490] px-5 py-4 sm:px-8 sm:py-9 text-white shadow-soft will-change-transform"
+                className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-auto sm:w-[64%] max-w-[330px] rounded-[14px] bg-[#0E7490] px-5 py-4 sm:px-6 sm:py-6 text-white will-change-transform"
               >
-                <div className="font-display text-xl sm:text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-white">
-                  {doc.name}
-                </div>
-                <div className="text-xs sm:text-sm text-cyan-50 mt-2 leading-snug">
+                <div className="font-display text-lg sm:text-xl font-medium leading-snug text-white">
                   {doc.qualifications}
                 </div>
-                <div className="text-xs text-cyan-100 font-medium mt-2">
+                <div className="text-sm text-cyan-100 mt-1.5">
                   {doc.experience}
                 </div>
               </div>
@@ -176,53 +173,49 @@ export default function Doctors({ doctor }: { doctor?: DoctorProfile }) {
             className="lg:col-span-6 lg:pt-24 space-y-6"
           >
             <BlurFade yOffset={12}>
-              <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-[#212122] font-normal mb-4">
-                Impeccable Quality, Gentle Care
-              </p>
               <h2
                 id="about-heading"
-                className="font-display text-[#212122] font-medium leading-[1.09] tracking-[-0.03em]"
-                style={{ fontSize: "clamp(2rem, 3.8vw, 3.5rem)" }}
+                className="font-display text-[#212122] font-medium leading-[1.08] tracking-[-0.03em]"
+                style={{ fontSize: "clamp(1.9rem, 3.3vw, 2.95rem)" }}
               >
-                Led by {doc.name}
+                {doc.name}
               </h2>
-              <p className="font-display text-lg sm:text-2xl font-medium text-[#55585E] mt-3">
-                {doc.roleLabel} &bull; Sai Dental Clinic
+              <p className="text-base sm:text-lg text-[#45484E] mt-2">
+                {doc.roleLabel}
               </p>
             </BlurFade>
 
-            <p className="text-base sm:text-[17px] text-[#55585E] leading-[1.65] max-w-xl">
+            <p className="text-base sm:text-[17px] text-[#45484E] leading-[1.65] max-w-xl">
               {doc.bio ||
-                "At Sai Dental Clinic, our philosophy centers on conservative dentistry, patient comfort, and strict European Class-B sterilization. From single-visit painless root canals to computer-guided dental implants, we provide honest diagnoses with zero unnecessary treatments."}
+                "Focused on conservative dentistry, patient comfort, and strict sterilization — clear answers first, never rushed procedures."}
             </p>
 
-            {/* Hairline-Separated Clinical Focus Rows */}
-            <ul className="divide-y divide-[#E4E9ED] border-y border-[#E4E9ED]">
+            {/* Clinical Focus Rows */}
+            <ul className="space-y-1 pt-2">
               {CLINICAL_CREDENTIALS.map((item) => (
                 <li
                   key={item.title}
-                  className="doctor-credential-row group py-4 sm:py-5 px-0 sm:px-2 sm:-mx-2 rounded-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 transition-colors duration-200 hover:bg-surface/80"
+                  className="doctor-credential-row group py-3 px-0 sm:px-3 sm:-mx-3 rounded-[10px] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 transition-colors duration-200 hover:bg-surface"
                 >
                   <span className="inline-flex items-center gap-2.5 text-sm sm:text-base font-medium text-[#212122] transition-transform duration-200 group-hover:translate-x-1">
                     <CheckCircle2 className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
                     <span>{item.title}</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#55585E] pl-6 sm:pl-0">
-                    <Award className="w-3.5 h-3.5 text-primary/70 hidden sm:inline shrink-0" aria-hidden="true" />
-                    <span>{item.detail}</span>
+                  <span className="text-xs sm:text-sm text-[#55585E] pl-6 sm:pl-0">
+                    {item.detail}
                   </span>
                 </li>
               ))}
             </ul>
 
-            <div className="pt-2">
+            <div className="pt-3">
               <Magnet padding={32} magnetStrength={11}>
                 <a
                   href="#contact"
                   onClick={scrollToContact}
-                  className="btn-pill inline-flex items-center justify-center gap-2 min-h-[48px] px-10 py-4 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-sm font-medium"
+                  className="btn-pill inline-flex items-center justify-center gap-2 min-h-[48px] px-9 py-3.5 rounded-full bg-primary hover:bg-primary-hover text-primary-foreground text-sm font-medium"
                 >
-                  <span>Our Treatments</span>
+                  <span>Book a consultation</span>
                   <ArrowRight className="w-4 h-4 btn-arrow" aria-hidden="true" />
                 </a>
               </Magnet>

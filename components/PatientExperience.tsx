@@ -5,7 +5,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CalendarClock, HeartPulse, ScanLine, ShieldCheck } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
-import { SpotlightCard } from "@/components/ui/spotlight-card";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -66,49 +65,34 @@ export default function PatientExperience() {
     <section
       id="standards"
       aria-labelledby="standards-heading"
-      className="py-14 sm:py-20 lg:py-24 bg-[#F7F9FB] border-b border-border scroll-mt-24 overflow-x-clip"
+      className="py-16 sm:py-22 lg:py-28 bg-surface scroll-mt-24 overflow-x-clip"
     >
       <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
-        <BlurFade yOffset={12} className="max-w-2xl mb-10 sm:mb-12">
-          <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-accent font-medium mb-3">
-            Clinical Standards
-          </p>
+        <BlurFade yOffset={12} className="max-w-2xl mb-12 sm:mb-14">
           <h2
             id="standards-heading"
-            className="font-display text-[#212122] font-medium leading-[1.1] tracking-[-0.03em]"
-            style={{ fontSize: "clamp(1.85rem, 3.6vw, 3.25rem)" }}
+            className="font-display text-[#212122] font-medium leading-[1.08] tracking-[-0.03em]"
+            style={{ fontSize: "clamp(1.9rem, 3.5vw, 3.1rem)" }}
           >
-            Built for your safety and peace of mind.
+            Built for calm, sterile care
           </h2>
         </BlurFade>
 
         <div
           ref={gridRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10"
         >
           {REASONS.map((item) => {
             const Icon = item.icon;
             return (
-              <div
-                key={item.title}
-                className="standards-card treatment-card h-full rounded-[14px] bg-surface border border-border overflow-hidden shadow-card"
-              >
-                <SpotlightCard
-                  spotlightColor="rgba(14, 116, 144, 0.08)"
-                  className="h-full p-6"
-                >
-                  <div>
-                    <div className="treatment-card-icon w-11 h-11 rounded-[10px] bg-secondary text-primary flex items-center justify-center mb-5 border border-transparent">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <h3 className="text-lg font-medium text-[#212122] font-display">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm text-[#55585E] leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </SpotlightCard>
+              <div key={item.title} className="standards-card flex flex-col">
+                <Icon className="w-6 h-6 text-accent mb-4 shrink-0" aria-hidden="true" />
+                <h3 className="text-lg font-medium text-[#212122] font-display leading-snug">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-[15px] sm:text-base text-[#45484E] leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             );
           })}

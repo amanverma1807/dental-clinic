@@ -17,14 +17,14 @@ export default function MarqueeStrip({ className = "" }: MarqueeStripProps) {
   return (
     <aside
       aria-label="Clinic Clinical Assurances"
-      className={`relative w-full overflow-hidden bg-surface text-foreground py-4 border-b border-border marquee-container-auto select-none ${className}`}
+      className={`relative w-full overflow-hidden bg-[#EEF1F5] text-foreground py-3.5 marquee-container-auto select-none ${className}`}
     >
       <div
-        className="pointer-events-none absolute left-0 top-0 bottom-0 w-10 sm:w-24 bg-gradient-to-r from-surface to-transparent z-10"
+        className="pointer-events-none absolute left-0 top-0 bottom-0 w-10 sm:w-20 bg-gradient-to-r from-[#EEF1F5] to-transparent z-10"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 sm:w-24 bg-gradient-to-l from-surface to-transparent z-10"
+        className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 sm:w-20 bg-gradient-to-l from-[#EEF1F5] to-transparent z-10"
         aria-hidden="true"
       />
 

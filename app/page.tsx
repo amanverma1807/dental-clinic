@@ -40,7 +40,7 @@ export default async function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground relative selection:bg-primary selection:text-white">
+    <div className="min-h-[100dvh] flex flex-col bg-background text-foreground relative selection:bg-primary selection:text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicJsonLd) }}

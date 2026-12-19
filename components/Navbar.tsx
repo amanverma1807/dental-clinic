@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, MapPin, Menu, Phone, ToothbrushSparkles } from "lucide-react";
+import { ArrowRight, Menu, Phone, ToothbrushSparkles } from "lucide-react";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import {
   Sheet,
@@ -164,71 +164,60 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
         isScrolled
-          ? "bg-surface/95 backdrop-blur-md border-b border-border shadow-soft"
-          : "bg-[#F7F9FB]/95 backdrop-blur-sm"
+          ? "bg-surface shadow-[0_1px_12px_rgba(23,23,35,0.06)]"
+          : "bg-[#F7F9FB]"
       }`}
     >
-      {/* Top Utility Bar (Ref: S1 #FAFAFA light neutral bar) */}
-      <div className="bg-[#FAFAFA] text-[#55585E] text-[11px] sm:text-[13px] leading-[18px] py-1.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[1320px] mx-auto flex items-center justify-between gap-2 sm:gap-3 min-w-0">
+      {/* Top Utility Bar */}
+      <div className="bg-[#EEF1F5] text-[#45484E] text-[12px] sm:text-[13px] leading-[18px] py-1.5 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1300px] mx-auto flex items-center justify-between gap-3 min-w-0">
           <div className="flex items-center gap-4 shrink-0">
-            <span className="hidden md:inline truncate">
-              Mon–Sat 9:30 AM – 8:30 PM &bull; Sun 10 AM – 1:30 PM
-            </span>
             <a
               href="tel:+919800000000"
-              className="inline-flex items-center gap-1.5 font-medium text-[#212122] hover:text-primary transition-colors shrink-0 py-0.5 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 font-medium text-[#212122] hover:text-primary transition-colors shrink-0 py-0.5 whitespace-nowrap rounded-sm"
             >
               <Phone className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
               <span>+91 98000 00000</span>
             </a>
+            <span className="hidden md:inline text-[#55585E] truncate">
+              Mon–Sat 9:30 AM – 8:30 PM &middot; Sun 10 AM – 1:30 PM
+            </span>
           </div>
 
-          <div className="flex items-center gap-4 min-w-0">
-            <span className="hidden sm:inline-flex items-center gap-1.5 truncate">
-              <MapPin className="w-3.5 h-3.5 text-primary shrink-0" aria-hidden="true" />
-              <span>12th Main Road, Indiranagar, Bengaluru</span>
+          <span className="inline-flex items-center gap-1.5 font-medium text-[#212122] min-w-0 shrink">
+            <span
+              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                opdStatus === null
+                  ? "bg-[#55585E]"
+                  : opdStatus.isOpen
+                  ? "bg-success"
+                  : "bg-[#55585E]"
+              }`}
+              aria-hidden="true"
+            />
+            <span className="truncate">
+              {opdStatus ? opdStatus.label : "Indiranagar, Bengaluru"}
             </span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#212122] min-w-0">
-              <span
-                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                  opdStatus === null
-                    ? "bg-[#55585E]"
-                    : opdStatus.isOpen
-                    ? "bg-success"
-                    : "bg-[#55585E]"
-                }`}
-                aria-hidden="true"
-              />
-              <span className="truncate">
-                {opdStatus ? `Demo • ${opdStatus.label}` : "Demo"}
-              </span>
-            </span>
-          </div>
+          </span>
         </div>
       </div>
 
-      {/* Main Header Navigation (Ref: S2 seamless #F7F9FB bar) */}
+      {/* Main Header Navigation */}
       <nav
-        className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 lg:py-5 flex items-center justify-between gap-4 min-w-0"
+        className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 py-3 lg:py-4 flex items-center justify-between gap-4 min-w-0"
         aria-label="Main Navigation"
       >
         <Link
           href="/"
-          className="flex items-center gap-3 shrink min-w-0 rounded-sm"
+          className="flex items-center gap-2.5 shrink min-w-0 rounded-sm"
         >
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-sm bg-dark text-white flex items-center justify-center shrink-0">
-            <ToothbrushSparkles className="w-5 h-5 text-white" aria-hidden="true" />
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-sm bg-dark text-white flex items-center justify-center shrink-0">
+            <ToothbrushSparkles className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-white" aria-hidden="true" />
           </div>
 
-          <div className="flex flex-col min-w-0">
-            <span className="text-base sm:text-xl font-medium text-[#212122] font-display tracking-tight leading-tight truncate">
-              Sai Dental Clinic
-            </span>
-            <span className="text-xs text-[#55585E] font-normal truncate hidden sm:block">
-              Implant &amp; Restorative Centre
-            </span>
-          </div>
+          <span className="text-base sm:text-lg font-semibold text-[#212122] font-display tracking-tight leading-tight truncate">
+            Sai Dental Clinic
+          </span>
         </Link>
 
         {/* Desktop Links + Pill CTA (#6F51C7) */}

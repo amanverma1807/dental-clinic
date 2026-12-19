@@ -150,91 +150,85 @@ export default function AppointmentSection({
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="py-16 sm:py-20 lg:py-24 bg-[#171723] text-white border-b border-[#34343F] scroll-mt-24 overflow-x-clip"
+      className="py-16 sm:py-22 lg:py-28 bg-[#171723] text-white scroll-mt-24 overflow-x-clip"
     >
       <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
         <BlurFade yOffset={12} className="max-w-2xl mb-10 sm:mb-12">
-          <p className="text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-[#35B8C0] font-medium mb-3">
-            Book Visit &amp; Location
-          </p>
           <h2
             id="contact-heading"
-            className="font-display text-white font-medium leading-[1.09] tracking-[-0.03em]"
-            style={{ fontSize: "clamp(2rem, 3.8vw, 3.25rem)" }}
+            className="font-display text-white font-medium leading-[1.08] tracking-[-0.03em]"
+            style={{ fontSize: "clamp(1.9rem, 3.5vw, 3.1rem)" }}
           >
-            Dental Care for Your Family
+            Book an appointment
           </h2>
           <p className="mt-3 text-base text-[#CBC9CE] leading-relaxed">
-            Reserve a zero-wait consultation slot in Indiranagar, Bengaluru or call our reception desk directly.
+            Request a consultation slot in Indiranagar, Bengaluru, or call reception directly.
           </p>
         </BlurFade>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Clinic Info, Timings & Direct Contact */}
-          <div className="lg:col-span-5 rounded-[14px] bg-[#1F1F2D] border border-[#34343F] overflow-hidden">
+          <div className="lg:col-span-5 rounded-[14px] bg-[#1F1F2D] overflow-hidden">
             <SpotlightCard
               spotlightColor="rgba(53, 184, 192, 0.14)"
               className="p-6 sm:p-8"
             >
-              <div className="space-y-6">
+              <div className="space-y-7">
             <div>
-              <span className="text-xs font-semibold text-[#35B8C0] uppercase tracking-wider block mb-2">
-                Clinic Address &amp; Access
+              <span className="text-sm font-medium text-[#35B8C0] block mb-2">
+                Location &amp; access
               </span>
-              <p className="text-base font-semibold text-white">
+              <p className="text-base font-medium text-white">
                 Sai Dental Clinic &amp; Implant Centre
               </p>
-              <p className="text-sm text-[#CBC9CE] mt-1">
-                Ground Floor, 12th Main Road, Indiranagar, Bengaluru &ndash; 560038
+              <p className="text-sm text-[#CBC9CE] mt-1 leading-relaxed">
+                Ground Floor, 12th Main Road, Indiranagar, Bengaluru 560038
               </p>
-              <p className="text-xs text-[#35B8C0] mt-2 font-medium">
-                Landmark: Opposite Central Park, 150m from Metro Exit 2
-              </p>
-              <p className="text-xs text-[#CBC9CE]/85 mt-1">
-                &bull; Ground-floor step-free access &bull; Dedicated parking
+              <p className="text-sm text-[#CBC9CE]/90 mt-2">
+                Opposite Central Park, 150m from Metro Exit 2. Step-free ground-floor access and parking.
               </p>
               <a
                 href="https://maps.google.com/?q=12th+Main+Road,+Indiranagar,+Bengaluru+560038"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 min-h-[44px] mt-2 text-xs font-semibold text-white hover:text-[#35B8C0] underline transition-colors rounded-sm"
+                className="inline-flex items-center gap-1.5 min-h-[44px] mt-2 text-sm font-medium text-white hover:text-[#35B8C0] underline underline-offset-4 transition-colors rounded-sm"
               >
                 <MapPin className="w-4 h-4 text-[#35B8C0]" aria-hidden="true" />
                 <span>Get Directions</span>
               </a>
             </div>
 
-            <div className="pt-5 border-t border-[#34343F]">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#35B8C0] uppercase tracking-wider mb-3">
+            <div>
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-[#35B8C0] mb-3">
                 <CalendarClock className="w-4 h-4" aria-hidden="true" />
-                <span>OPD Consultation Timings</span>
+                <span>OPD timings</span>
               </span>
-              <div className="space-y-2 text-xs sm:text-sm text-[#CBC9CE]">
+              <div className="space-y-2 text-sm text-[#CBC9CE]">
                 <div className="flex justify-between gap-2">
-                  <span>Morning Shift:</span>
-                  <span className="font-semibold text-white">
-                    09:30 AM &ndash; 01:30 PM (Mon&ndash;Sat)
+                  <span>Morning</span>
+                  <span className="font-medium text-white">
+                    09:30 AM – 01:30 PM (Mon–Sat)
                   </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span>Evening Shift:</span>
-                  <span className="font-semibold text-white">
-                    05:00 PM &ndash; 08:30 PM (Mon&ndash;Sat)
+                  <span>Evening</span>
+                  <span className="font-medium text-white">
+                    05:00 PM – 08:30 PM (Mon–Sat)
                   </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span>Sunday Clinic:</span>
-                  <span className="font-semibold text-[#35B8C0]">
-                    10:00 AM &ndash; 01:30 PM
+                  <span>Sunday</span>
+                  <span className="font-medium text-[#35B8C0]">
+                    10:00 AM – 01:30 PM
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-5 border-t border-[#34343F] flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row gap-3 pt-1">
               <a
                 href="tel:+919800000000"
-                className="btn-pill inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-5 rounded-full bg-white text-[#171723] text-xs sm:text-sm font-semibold hover:bg-[#E4E9ED]"
+                className="btn-pill inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-5 rounded-full bg-white text-[#171723] text-sm font-medium hover:bg-[#E4E9ED]"
               >
                 <Phone className="w-4 h-4 text-[#6F51C7]" aria-hidden="true" />
                 <span>+91 98000 00000</span>
@@ -244,7 +238,7 @@ export default function AppointmentSection({
                 href="https://wa.me/919800000000"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-pill inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-5 rounded-full bg-[#171723] text-white text-xs sm:text-sm font-semibold border border-[#34343F] hover:border-[#35B8C0]"
+                className="btn-pill inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-5 rounded-full bg-[#2A2A3B] text-white text-sm font-medium hover:bg-[#343448]"
               >
                 <MessageCircle className="w-4 h-4 text-[#25D366]" aria-hidden="true" />
                 <span>WhatsApp Desk</span>
@@ -254,10 +248,10 @@ export default function AppointmentSection({
             </SpotlightCard>
           </div>
 
-          {/* Right Column: Crisp White Appointment Booking Card */}
+          {/* Right Column: Appointment Booking Form */}
           <div
             id="appointment-booking"
-            className="lg:col-span-7 rounded-[14px] bg-surface text-[#212122] p-6 sm:p-8 shadow-elevated"
+            className="lg:col-span-7 rounded-[14px] bg-surface text-[#212122] p-6 sm:p-8"
           >
             {submitted ? (
               <motion.div
@@ -308,17 +302,16 @@ export default function AppointmentSection({
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                <div className="flex items-center justify-between border-b border-border pb-3">
-                  <span className="text-xs font-bold text-[#212122] uppercase tracking-wider">
-                    Quick Reservation Form
+                <div className="flex items-center justify-between pb-1">
+                  <span className="text-base font-medium text-[#212122] font-display">
+                    Request a slot
                   </span>
-                  <span className="text-xs text-[#55585E]">Zero Waiting Slots</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="name-input" className="text-xs font-semibold text-[#212122] block">
-                      Patient Name *
+                    <label htmlFor="name-input" className="text-sm font-medium text-[#212122] block">
+                      Patient name *
                     </label>
                     <input
                       id="name-input"
@@ -333,8 +326,8 @@ export default function AppointmentSection({
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="phone-input" className="text-xs font-semibold text-[#212122] block">
-                      Phone Number *
+                    <label htmlFor="phone-input" className="text-sm font-medium text-[#212122] block">
+                      Phone number *
                     </label>
                     <input
                       id="phone-input"
@@ -347,7 +340,7 @@ export default function AppointmentSection({
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       className={FORM_INPUT_CLASS}
                     />
-                    <p className="text-xs text-[#55585E]">
+                    <p className="text-[13px] text-[#55585E]">
                       10-digit Indian mobile number (+91 allowed).
                     </p>
                   </div>
@@ -355,8 +348,8 @@ export default function AppointmentSection({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="treatment-input" className="text-xs font-semibold text-[#212122] block">
-                      Treatment Needed *
+                    <label htmlFor="treatment-input" className="text-sm font-medium text-[#212122] block">
+                      Treatment needed *
                     </label>
                     <select
                       id="treatment-input"
@@ -377,8 +370,8 @@ export default function AppointmentSection({
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="date-input" className="text-xs font-semibold text-[#212122] block">
-                      Preferred Date
+                    <label htmlFor="date-input" className="text-sm font-medium text-[#212122] block">
+                      Preferred date
                     </label>
                     <input
                       id="date-input"
@@ -393,15 +386,15 @@ export default function AppointmentSection({
                   </div>
                 </div>
 
-                {/* 1-Tap layoutId OPD Shift Selector */}
+                {/* OPD Shift Selector */}
                 <div className="space-y-2">
-                  <span className="text-xs font-semibold text-[#212122] block">
-                    Preferred OPD Shift
+                  <span className="text-sm font-medium text-[#212122] block">
+                    Preferred OPD shift
                   </span>
                   <div
                     role="group"
                     aria-label="Preferred OPD Shift"
-                    className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-[12px] bg-[#F7F9FB] border border-border"
+                    className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 p-1.5 rounded-[12px] bg-[#F1F4F7]"
                   >
                     {OPD_SHIFTS.map((shift) => {
                       const isSelected = formData.preferredShift === shift.value;
@@ -431,12 +424,12 @@ export default function AppointmentSection({
                               aria-hidden="true"
                             />
                           )}
-                          <span className="relative z-10 block text-xs font-semibold">
+                          <span className="relative z-10 block text-sm font-medium">
                             {shift.shortLabel}
                           </span>
                           <span
-                            className={`relative z-10 block text-[11px] ${
-                              isSelected ? "text-indigo-100" : "text-[#55585E]"
+                            className={`relative z-10 block text-[13px] ${
+                              isSelected ? "text-white/90" : "text-[#55585E]"
                             }`}
                           >
                             {shift.timeRange}
@@ -462,7 +455,7 @@ export default function AppointmentSection({
                     type="submit"
                     disabled={isSubmitting}
                     aria-busy={isSubmitting}
-                    className="btn-pill w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-8 py-3.5 rounded-full bg-primary hover:bg-primary-hover disabled:bg-slate-400 text-white text-sm sm:text-base font-medium shadow-soft cursor-pointer disabled:cursor-not-allowed"
+                    className="btn-pill w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-8 py-3.5 rounded-full bg-primary hover:bg-primary-hover disabled:bg-slate-400 text-white text-sm sm:text-base font-medium cursor-pointer disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? (
                       <span className="flex items-center gap-2">
@@ -476,7 +469,7 @@ export default function AppointmentSection({
                       </>
                     )}
                   </button>
-                  <p className="text-xs text-[#55585E] text-center">
+                  <p className="text-[13px] text-[#55585E] text-center">
                     We&apos;ll call to confirm your slot.
                   </p>
                 </div>

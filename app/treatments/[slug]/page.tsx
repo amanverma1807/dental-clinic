@@ -92,7 +92,7 @@ export default async function TreatmentDetailPage({ params }: TreatmentPageProps
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground relative">
+    <div className="min-h-[100dvh] flex flex-col bg-background text-foreground relative">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -103,55 +103,51 @@ export default async function TreatmentDetailPage({ params }: TreatmentPageProps
       <PageFade className="flex-1 flex flex-col">
         <main className="flex-1 flex flex-col">
         {/* Treatment Hero & Breadcrumb */}
-        <section className="bg-[#F7F9FB] border-b border-border py-12 sm:py-16 lg:py-20">
+        <section className="bg-[#F7F9FB] py-12 sm:py-16 lg:py-20">
           <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" className="mb-8">
               <Link
                 href="/#treatments"
-                className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-[#55585E] hover:text-primary transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-[#45484E] hover:text-primary transition-colors rounded-sm"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                <span>Back to All Treatments</span>
+                <span>All treatments</span>
               </Link>
             </nav>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               <div className="lg:col-span-7 space-y-6">
-                <p className="text-[13px] sm:text-sm uppercase tracking-[0.14em] text-primary font-medium">
-                  Clinical Procedure Guide
-                </p>
-
                 <h1
                   className="font-display font-medium text-[#212122] leading-[1.08] tracking-[-0.03em]"
-                  style={{ fontSize: "clamp(2.25rem, 4.4vw, 3.75rem)" }}
+                  style={{ fontSize: "clamp(2.2rem, 4.2vw, 3.6rem)" }}
                 >
                   {treatment.title}
                 </h1>
 
-                <p className="text-base sm:text-lg text-[#55585E] leading-relaxed max-w-2xl">
+                <p className="text-base sm:text-lg text-[#45484E] leading-relaxed max-w-2xl">
                   {treatment.benefit}
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  <div className="p-4 rounded-[14px] bg-surface border border-border flex items-start gap-3">
+                  <div className="p-5 rounded-[14px] bg-surface flex items-start gap-3">
                     <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <div className="text-xs font-semibold uppercase tracking-wider text-[#212122]">
-                        Visit Timeline
+                      <div className="text-sm font-medium text-[#212122]">
+                        Visit timeline
                       </div>
-                      <p className="text-sm text-[#55585E] mt-1">
+                      <p className="text-sm text-[#45484E] mt-1">
                         {details.durationLabel}
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-[14px] bg-surface border border-border flex items-start gap-3">
+                  <div className="p-5 rounded-[14px] bg-surface flex items-start gap-3">
                     <ShieldCheck className="w-5 h-5 text-accent shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <div className="text-xs font-semibold uppercase tracking-wider text-[#212122]">
-                        Patient Comfort
+                      <div className="text-sm font-medium text-[#212122]">
+                        Patient comfort
                       </div>
-                      <p className="text-sm text-[#55585E] mt-1">
+                      <p className="text-sm text-[#45484E] mt-1">
                         {details.comfortNote}
                       </p>
                     </div>
@@ -168,7 +164,7 @@ export default async function TreatmentDetailPage({ params }: TreatmentPageProps
                   </Link>
                   <a
                     href="tel:+919800000000"
-                    className="btn-pill inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-full border border-border bg-surface text-[#212122] text-sm font-semibold hover:border-primary hover:text-primary"
+                    className="btn-pill inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-full bg-surface text-[#212122] text-sm font-medium hover:text-primary"
                   >
                     Call +91 98000 00000
                   </a>
@@ -176,7 +172,7 @@ export default async function TreatmentDetailPage({ params }: TreatmentPageProps
               </div>
 
               <div className="lg:col-span-5">
-                <div className="relative aspect-[4/3] w-full rounded-[14px] overflow-hidden bg-[#171723] shadow-soft">
+                <div className="relative aspect-[4/3] w-full rounded-[14px] overflow-hidden bg-[#171723]">
                   <Image
                     src="/images/hero-suite.jpg"
                     alt={`${treatment.title} suite at Sai Dental Clinic`}
@@ -192,35 +188,29 @@ export default async function TreatmentDetailPage({ params }: TreatmentPageProps
         </section>
 
         {/* Clinical Overview + Step-by-Step Procedure */}
-        <section className="py-14 sm:py-20 bg-surface border-b border-border">
+        <section className="py-16 sm:py-22 bg-surface">
           <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
               <div className="lg:col-span-5 space-y-4">
-                <p className="text-[13px] uppercase tracking-[0.14em] text-accent font-medium">
-                  Clinical Overview
-                </p>
                 <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#212122] tracking-tight">
-                  What to expect during your visit.
+                  What to expect during your visit
                 </h2>
-                <p className="text-base text-[#55585E] leading-relaxed">
+                <p className="text-base text-[#45484E] leading-relaxed">
                   {treatment.description || treatment.benefit}
                 </p>
               </div>
 
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {details.steps.map((step, idx) => (
+                {details.steps.map((step) => (
                   <div
                     key={step.title}
-                    className="p-6 rounded-[14px] bg-[#F7F9FB] border border-border space-y-2.5"
+                    className="p-6 rounded-[14px] bg-[#F7F9FB] space-y-2.5"
                   >
-                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
-                      <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span>Step {idx + 1}</span>
-                    </div>
+                    <CheckCircle2 className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
                     <h3 className="font-display text-lg font-medium text-[#212122]">
                       {step.title}
                     </h3>
-                    <p className="text-sm text-[#55585E] leading-relaxed">
+                    <p className="text-[15px] text-[#45484E] leading-relaxed">
                       {step.detail}
                     </p>
                   </div>
@@ -231,18 +221,15 @@ export default async function TreatmentDetailPage({ params }: TreatmentPageProps
         </section>
 
         {/* Treatment-Specific FAQs */}
-        <section className="py-14 sm:py-20 bg-[#F7F9FB] border-b border-border">
+        <section className="py-16 sm:py-22 bg-[#F7F9FB]">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-8">
-              <p className="text-[13px] uppercase tracking-[0.14em] text-primary font-medium mb-2">
-                Procedure Questions
-              </p>
               <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#212122] tracking-tight">
                 Common questions about {treatment.title}
               </h2>
             </div>
 
-            <div className="rounded-[14px] bg-surface border border-border px-5 sm:px-7">
+            <div className="rounded-[14px] bg-surface px-5 sm:px-7">
               <Accordion type="single" collapsible defaultValue="item-0">
                 {details.faqs.map((faq, idx) => (
                   <AccordionItem
@@ -265,10 +252,10 @@ export default async function TreatmentDetailPage({ params }: TreatmentPageProps
 
         {/* Related Treatments */}
         {relatedTreatments.length > 0 && (
-          <section className="py-14 sm:py-20 bg-surface border-b border-border">
+          <section className="py-16 sm:py-22 bg-surface">
             <div className="max-w-[1290px] mx-auto px-4 sm:px-6 lg:px-8">
               <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#212122] mb-8">
-                Other Dental Treatments
+                Other treatments
               </h2>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -276,18 +263,18 @@ export default async function TreatmentDetailPage({ params }: TreatmentPageProps
                   <Link
                     key={item.slug}
                     href={`/treatments/${item.slug}`}
-                    className="p-6 rounded-[14px] bg-[#F7F9FB] border border-border hover:border-primary/45 hover:bg-surface transition-colors flex flex-col justify-between gap-4"
+                    className="treatment-card p-6 rounded-[14px] bg-[#F7F9FB] flex flex-col justify-between gap-4"
                   >
                     <div>
                       <h3 className="font-display text-xl font-medium text-[#212122]">
                         {item.title}
                       </h3>
-                      <p className="text-sm text-[#55585E] mt-2 leading-relaxed">
+                      <p className="text-[15px] text-[#45484E] mt-2 leading-relaxed">
                         {item.benefit}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                      <span>View Procedure</span>
+                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                      <span>See procedure</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </span>
                   </Link>

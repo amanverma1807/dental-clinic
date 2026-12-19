@@ -96,7 +96,7 @@ body {
 }
 
 .shadow-card {
-  box-shadow: 0 2px 12px -2px rgba(23, 23, 35, 0.05);
+  box-shadow: none;
 }
 
 .shadow-elevated {
@@ -178,26 +178,23 @@ body {
   }
 }
 
-/* Treatment Card Subtle Hover (4px lift, low-opacity #6F51C7 border, 1.06 icon scale) */
+/* Treatment Card Subtle Hover (4px lift, tonal surface shift, 1.06 icon scale) */
 .treatment-card {
-  transition: transform 220ms ease-out, border-color 220ms ease-out, background-color 220ms ease-out, box-shadow 220ms ease-out;
+  transition: transform 220ms ease-out, background-color 220ms ease-out, box-shadow 220ms ease-out;
 }
 
 .treatment-card-icon {
-  transition: transform 220ms ease-out, border-color 220ms ease-out;
+  transition: transform 220ms ease-out;
 }
 
 @media (hover: hover) {
   .treatment-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(111, 81, 199, 0.45);
-    background-color: #ffffff;
-    box-shadow: 0 12px 28px -8px rgba(23, 23, 35, 0.1);
+    box-shadow: 0 12px 28px -12px rgba(23, 23, 35, 0.12);
   }
 
   .treatment-card:hover .treatment-card-icon {
     transform: scale(1.06);
-    border-color: rgba(111, 81, 199, 0.35);
   }
 }
 
